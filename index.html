@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Horizontal Tank Converter</title>
-<meta name="claude:search" content="Daily tank stock report for 13 horizontal tanks holding bitumen, LFO (R.F.O) and diesel. Scan a photo of the handwritten stock slip and a built-in digit reader, running on the device, fills glass-fronted 3D tanks that turn on a deep blue showroom floor. Check each reading beside the handwriting, then copy or share a dated summary in tonnes and litres. Also known as a tank dip, dipstick or stock take calculator.">
+<meta name="claude:search" content="Daily tank stock report for 13 horizontal tanks holding bitumen, LFO (R.F.O) and diesel. Scan a photo of the handwritten stock slip and a built-in digit reader, running on the device, fills glass-fronted 3D tanks that turn on a deep blue showroom floor. Check each reading beside the handwriting, then copy or share a dated summary in tonnes and litres. A second tab turns the depth in a filler silo into tonnes. Also known as a tank dip, dipstick or stock take calculator.">
 <meta name="theme-color" content="#0c1637">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +142,53 @@ dialog::backdrop{background:#060b1ec4}
 /* a plant with few tanks: one row on a computer, two on a phone */
 @media(max-width:520px){#farm.few h3 b{white-space:nowrap}#farm.few .fuel h3 b{font-size:21px}}#farm.few #gB{--w:33.333%}#farm.few #gL{--w:50%}#farm.few #gD{--w:100%}#farm.few .fuel{grid-template-columns:2fr 1fr;gap:0 18px}#farm.few #gD .view{width:100%}
 @media(min-width:861px){#farm.few{display:grid;grid-template-columns:3fr 2fr 1fr;gap:0 36px}#farm.few .fuel{display:contents}}
+/* ---------- filler silo tab ---------- */
+#tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:26px;background:#0c163799;border:1px solid #ffffff2e;width:300px}
+#tabs button{height:44px;border:0;border-radius:22px;background:none;color:#cdd8f7;font-weight:600;font-size:16px}#tabs [aria-selected=true]{background:#fff;color:#0d1734}
+#silo{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:20px 44px;align-items:start;padding-top:10px}
+body.on-silo .lead,body.on-silo #farm,body.on-silo .desk,body.on-silo .dock{display:none}
+.siBar{position:relative;display:flex;gap:10px;margin-bottom:12px;z-index:2}
+#siPick{flex:1;height:52px;border-radius:16px;border:1px solid #ffffff59;background:#0c163780;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:600 20px var(--head);white-space:nowrap}
+#siPick svg{width:14px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.siUnit{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;border:1px solid #ffffff59;padding:3px;background:#0c163780}
+.siUnit button{height:44px;border:0;border-radius:12px;padding:0 12px;background:none;color:#cdd8f7;font-weight:600;font-size:15px}.siUnit [aria-pressed=true]{background:#fff;color:#0d1734}
+#siMenu{position:absolute;left:0;right:0;top:60px;background:#fff;color:#0d1734;border-radius:18px;padding:8px;box-shadow:0 30px 60px -10px #000c}
+#siMenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 14px;border:0;border-radius:12px;background:none;text-align:left;font:600 19px var(--head)}
+#siMenu small{font:400 14px "Red Hat Text",system-ui,sans-serif;color:#566079}#siMenu button:hover,#siMenu [aria-checked=true]{background:#eaeefa}
+.siHero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px 26px}
+#siPic{position:relative;height:640px}#siPic canvas,#siPic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#siPic text{font-family:"Red Hat Text",system-ui,sans-serif;font-weight:600}
+.siSide{padding-top:30px}.siSide legend,.siSide .cap{font-size:15px;color:#cdd8f7;margin-bottom:8px;padding:0}.siSide fieldset{border:0;margin:0;padding:0;min-width:0}
+#siDep{display:grid;gap:8px}
+.siCard select,#siMat{min-height:44px;margin:4px 0;padding:0 34px 0 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 16px "Red Hat Text",system-ui,sans-serif;appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%237f8aa6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.500 1.500 5.500 5.500 5.500-5.500'/%3E%3C/svg%3E") no-repeat right 13px center/13px 9px}
+#siMat{width:100%;height:56px;margin:0;border:0;border-radius:16px;background-color:#fff;color:#0d1734;text-overflow:ellipsis;color-scheme:light}
+#siRhoAt{min-height:22px;margin:8px 0 20px;font-size:15px;line-height:1.35;color:#cdd8f7}#siRhoAt b{display:block;color:#fff;font:600 18px/1.2 var(--head)}#siRhoAt .cap{display:block}
+.siSide label.cap{display:block}
+#siDepAt:disabled{opacity:.45}
+#siNone{padding:14px 10px;color:var(--mute);font-size:15px}#siNone:empty{display:none}
+.siBox{position:relative;display:block}.siBox input[type=number]{margin:0;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}.siBox input::-webkit-inner-spin-button{display:none}
+.siBox span{position:absolute;top:50%;transform:translateY(-50%);right:14px;color:#566079;pointer-events:none}
+#siDep input[type=number],#siRho[type=number]{height:56px;border:0;border-radius:16px;background:#fff;color:#0d1734;text-align:center;font:600 24px var(--head);padding:0 34px}
+#siRho[type=number]{padding:0 52px 0 14px;text-align:left}
+#siTon{font:600 40px/1.05 var(--head);letter-spacing:-.02em;margin:22px 0 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#siFx{display:grid;gap:9px;font-size:15px;line-height:1.35;color:#cdd8f7}#siFx b{display:block;color:#fff;font:600 18px/1.2 var(--head);font-variant-numeric:tabular-nums}
+.siCard{background:var(--bg);color:var(--ink);border-radius:22px;padding:24px 26px 26px}
+.siCard h2{font:600 24px/1.15 var(--head);letter-spacing:-.01em}
+.siSpec{border-top:1px solid var(--line);margin:12px 0 28px}
+.siSpec>div{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-bottom:1px solid var(--line);gap:12px}.siSpec b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.siSpec small{display:block;color:var(--mute);font-size:14px;line-height:1.2}
+.siSpec .two{display:flex;gap:6px;padding:4px 0}.siSpec .siBox{width:92px}.siSpec .siBox input[type=number]{padding:6px 32px 6px 10px;min-height:44px;text-align:right}.siSpec .siBox span{color:var(--mute);right:11px}
+.siCard select:focus-visible,#siMat:focus-visible{outline:3px solid #7fa2ff;outline-offset:2px}
+.siTh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.siTh h2{font-size:22px}.siTh>div{display:flex;gap:8px}.siTh select{margin:0;border-radius:22px}.siTh .btn{min-height:44px;padding:0 18px}
+#siScroll{overflow:auto;max-height:290px;border-bottom:1px solid var(--line)}
+#siTab{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+#siTab th{position:sticky;top:0;background:var(--bg);font-weight:600;font-size:13px;line-height:1.2;color:var(--mute);text-align:right;vertical-align:bottom;padding:8px 5px;border-bottom:1px solid var(--line)}
+#siTab td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line);white-space:nowrap;height:46px;line-height:1.2}#siTab tr>:first-child{text-align:left;padding-left:10px}#siTab tr>:last-child{padding-right:10px}
+#siTab td:nth-child(5){font-weight:600}#siTab td small{display:none;color:var(--mute);font-size:13px}#siTab tbody tr{cursor:pointer}#siTab tbody tr:hover td{background:var(--panel)}
+#siTab tbody .hit td{background:#1a2d68;color:#fff}#siTab .hit td small{color:#cdd8f7}#siTab td button{border:0;background:none;padding:0;color:inherit;text-align:left;line-height:1.2}
+#siMsg{min-height:20px;margin-top:8px;font-size:14px;color:var(--mute)}
+@media(max-width:1080px){#silo{grid-template-columns:minmax(0,1fr)}.siCard{border-radius:26px 26px 0 0;margin:0 calc(-1*max(4vw,16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(4vw,16px,env(safe-area-inset-left,0px)));padding:26px max(4vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px))}body.on-silo .stage{padding-bottom:0}body.on-silo.in-app{padding-bottom:0}#siScroll{max-height:60dvh}}
+@media(max-width:700px){body.has-silo header{flex-wrap:wrap}#tabs{order:9;width:100%}#silo{padding-top:0}.siHero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px}#siMat{font-size:15px;padding:0 26px 0 12px;background-position:right 10px center}#siPic{height:clamp(440px,72dvh,600px)}.siSide{padding-top:16px}#siTon{margin-top:18px}
+ #siTab td:nth-child(2),#siTab th:nth-child(2){display:none}#siTab td small{display:block}}
+@media(max-width:359px){#siPick{font-size:17px;padding:0 12px}.siUnit button{padding:0 8px}#siTon{font-size:33px}#siTab{font-size:14px}#siTab td,#siTab th{padding-left:3px;padding-right:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -156,7 +203,17 @@ dialog::backdrop{background:#060b1ec4}
 
 <main id="app" hidden>
 <section class="stage"><div class="in">
-<header><svg id="flag" aria-hidden="true"></svg><div class="who"><h1 id="plantName" tabindex="-1">Kajang MP</h1><button type="button" class="chg">Change plant</button></div><button type="button" class="ico" id="spin"></button></header>
+<header><svg id="flag" aria-hidden="true"></svg><div class="who"><h1 id="plantName" tabindex="-1">Kajang MP</h1><button type="button" class="chg">Change plant</button></div><div id="tabs" role="tablist" aria-label="Tanks or filler silo" hidden><button type="button" role="tab" id="tabT" aria-controls="farm" aria-selected="true">Tanks</button><button type="button" role="tab" id="tabS" aria-controls="silo" aria-selected="false" tabindex="-1">Filler silo</button></div><button type="button" class="ico" id="spin"></button></header>
+<div id="silo" role="tabpanel" aria-labelledby="tabS" hidden>
+<div><div class="siBar"><button type="button" id="siPick" aria-haspopup="true" aria-expanded="false"><span></span><svg viewBox="0 0 14 9" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></button><div class="siUnit" role="group" aria-label="Units"><button type="button" id="siImp">Imperial</button><button type="button" id="siMet">Metric</button></div><div id="siMenu" role="menu" aria-label="Choose a silo" hidden></div></div>
+<div class="siHero"><div id="siPic"><canvas aria-hidden="true"></canvas><svg role="img" aria-label="Silo with its sizes and filler level"></svg></div>
+<div class="siSide"><label class="cap" for="siMat">Filler type</label><select id="siMat"></select><div id="siRhoAt"></div><fieldset id="siDepAt"><legend>Depth from hatch</legend><div id="siDep"></div></fieldset><div aria-live="polite"><div id="siTon"></div><div id="siFx"></div></div></div></div></div>
+<div class="siCard"><h2>Silo size</h2>
+<div class="siSpec"><div><span>Cylinder height</span><span data-size="hc" data-n="Cylinder height"></span></div><div><span>Diameter</span><span data-size="d" data-n="Diameter"></span></div><div><span>Cone height</span><span data-size="hk" data-n="Cone height"></span></div><div><span>Total height</span><b id="siTot"></b></div>
+<div><span>Full capacity</span><b id="siCap"></b></div></div>
+<div class="siTh"><h2>Depth to tonnes</h2><div><select id="siStep" aria-label="Step between lines"></select><button type="button" class="btn" id="siCopy">Copy</button></div></div>
+<div id="siScroll" tabindex="0" role="region" aria-label="Depth to tonnes table"><table id="siTab"><thead><tr></tr></thead><tbody></tbody></table><p id="siNone"></p></div><p id="siMsg" role="status"></p></div>
+</div>
 <div class="lead"><div><h2 id="when"></h2><p id="msg" role="status"></p></div>
 <button type="button" class="scan"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 9h10M7 12h10M7 15h6"/></svg><span>Scan stock slip</span></button></div>
 <div id="farm"><canvas id="gl" aria-hidden="true"></canvas>
@@ -709,25 +766,203 @@ function flag(clk=wind){const fw=54,fh=fw*LOGO.ar,am=fh*.08,kk=Math.PI*2.1,w=clk
   $("flag").innerHTML=`<path d="M4 4V46" stroke="#c9d2ea" stroke-width="2" stroke-linecap="round"/><path d="M${p.map(a=>wv(...a).map(n).join(" ")).join("L")}Z" fill="#213675" stroke="#ffffff55" stroke-width=".7"/><path d="${sub(LOGO.w)}" fill="#fff" fill-rule="evenodd"/><path d="${sub(LOGO.r)}" fill="#e91d27"/>`;document.querySelectorAll(".fl").forEach(e=>e.innerHTML=$("flag").innerHTML)}
 // the plant page has no turning tanks to move the flag, so there it flies on its own
 let wind=0,flying=0,gust=0;
-function fly(t){flying=0;if(still||document.hidden||$("choose").hidden&&$("dev").hidden)return;const d=gust?t-gust:0;if(!gust||d>30){wind+=Math.min(d,100)/1000;gust=t;flag()}flying=requestAnimationFrame(fly)}
+function fly(t){flying=0;if(still||document.hidden||$("choose").hidden&&$("dev").hidden&&!(S.spin&&!$("silo").hidden))return;const d=gust?t-gust:0;if(!gust||d>30){wind+=Math.min(d,100)/1000;gust=t;flag()}flying=requestAnimationFrame(fly)}
 const lift=()=>{if(!flying){gust=0;flying=requestAnimationFrame(fly)}};
-new MutationObserver(lift).observe($("choose"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(lift).observe($("dev"),{attributes:true,attributeFilter:["hidden"]});document.addEventListener("visibilitychange",lift);
+new MutationObserver(lift).observe($("choose"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(lift).observe($("silo"),{attributes:true,attributeFilter:["hidden"]});new MutationObserver(lift).observe($("dev"),{attributes:true,attributeFilter:["hidden"]});document.addEventListener("visibilitychange",lift);
 $("flag").setAttribute("viewBox","0 0 64 46");
-const spinUi=()=>{$("spin").setAttribute("aria-label",S.spin?"Pause the turning tanks":"Turn the tanks");$("spin").innerHTML=S.spin?'<svg viewBox="0 0 18 18"><path d="M5 3h3v12H5zM10 3h3v12h-3z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M5 2.500v13l11-6.500z"/></svg>'};
+const spinUi=()=>{dispatchEvent(new CustomEvent("spin",{detail:S.spin}));lift();$("spin").setAttribute("aria-label",S.spin?"Pause the turning tanks":"Turn the tanks");$("spin").innerHTML=S.spin?'<svg viewBox="0 0 18 18"><path d="M5 3h3v12H5zM10 3h3v12h-3z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M5 2.500v13l11-6.500z"/></svg>'};
 $("spin").addEventListener("click",()=>{S.spin=!S.spin;spinUi();save();kick()});
 addEventListener("scroll",()=>{if(!run&&on)draw()},{passive:true});
 const ro=new ResizeObserver(place),io=new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on)kick()});
 
 const start=d=>{
-  let o=null;try{o=JSON.parse(localStorage.getItem("tankTool")||"null")}catch(e){}if(o)delete o.stock;if(d?.stock)o=d;
+  let o=null;try{o=JSON.parse(localStorage.getItem("tankTool")||"null")}catch(e){}if(o)delete o.stock;if(d?.stock)o=d;if(d?.silo){window.siloWas=d.silo;window.siloBack?.(d.silo)}
   if(o?.spin!=null)S.spin=o.spin&&!still;
   if(o?.stock?.lv&&!/^Showing the sample/.test(o.stock.note||""))S.stock={...blankStock(),...o.stock,note:/^(Slip read|Levels cleared)/.test(o.stock.note||"")?"":o.stock.note||""};
   else S.stock=FIRST();
   initGL();render();place();spinUi();flag();lift();ro.observe($("farm"));io.observe($("farm"));
   window.claude?.use?.("sample").then(x=>{sample=x;$("again").hidden=!photo},()=>{})};
 addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
-const hot=window.claude?.hot;hot?.snapshot(()=>S);
+const hot=window.claude?.hot;hot?.snapshot(()=>({...S,silo:window.siloKeep?.()}));
 hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<script>
+{
+/* Filler silo tab. The formula, silo sizes, filler types and densities are those of the original Filler Silo Tonnage Converter. */
+const FT=.3048,IN=.0254,$=id=>document.getElementById(id);
+// Each plant has its own silos: [name, cylinder height, diameter, cone height] in feet. A plant that is not listed has no Filler silo tab.
+const PLANT_SILOS={kajang:[["P3A - F1",40,9+5/12,7],["P3A - F2",22,9+5/12,7],["P3 - F2",30,9,7],["P3 - F3",30,9,7]]};
+// filler type, bulk density in t/m3, colour of its side and of its top in the drawing
+const MATS=[["Portland cement",1.15,[.46,.47,.49],[.76,.77,.79]],["Granite filler",1.18,[.50,.475,.44],[.80,.77,.71]],["Lime filler",.8,[.70,.67,.60],[.93,.90,.83]],["Hydrated lime",.7,[.80,.80,.78],[.97,.97,.95]],["Custom",null,[.54,.51,.46],[.80,.75,.68]]];
+const STEPS={imp:[[.5*FT,"6 in"],[.25*FT,"3 in"],[FT,"1 ft"]],met:[[.1,"0.1 m"],[.05,"0.05 m"],[.25,"0.25 m"]]};
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let S={units:"imp",step:0,cur:{},silos:{},tab:""},plant="",spin=!still&&!/^Turn/.test($("spin").getAttribute("aria-label")||""); // kept for this visit only, like the tank levels
+const f=(v,d)=>v.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+const ftin=m=>{const t=Math.round(m/IN*4)/4;let a=Math.floor(t/12+1e-9),i=Math.round((t-a*12)*4)/4;if(i>=12){a++;i=0}return[a,i]};
+const imp=m=>{const[a,b]=ftin(m);return b?`${a} ft ${b} in`:`${a} ft`},met=m=>f(m,2)+" m";
+const L=m=>S.units==="imp"?imp(m):met(m),L2=m=>S.units==="imp"?met(m):imp(m);
+const blank=(hc,d,hk,custom)=>({hc:hc*FT,d:d*FT,hk:hk*FT,dep:null,mat:"",rho:null,custom:!!custom});
+const names=()=>Object.keys(S.silos[plant]),C=()=>S.silos[plant][S.cur[plant]];
+const vol=(g,h)=>{h=Math.max(0,Math.min(h,g.hc+g.hk));const r=g.d/2;return h>=g.hk?Math.PI*r*r*(g.hk/3+h-g.hk):Math.PI*(r*h/g.hk)**2*h/3};
+
+/* ---------- fields ---------- */
+const box=(id,v,u,label,step)=>`<label class="siBox"><input type="number" id="${id}" min="0" step="${step}" inputmode="decimal" aria-label="${label}" value="${v}"><span>${u}</span></label>`;
+const fields=(k,v,n)=>{const[a,b]=v==null?["",""]:ftin(v);return S.units==="imp"?box(`si_${k}_ft`,a,"ft",n+", feet",1)+box(`si_${k}_in`,b,"in",n+", inches","any"):box(`si_${k}_m`,v==null?"":+v.toFixed(3),"m",n+", metres","any")};
+function read(k){ // null: nothing typed; NaN: not a length
+  const a=(S.units==="imp"?["ft","in"]:["m"]).map(u=>$(`si_${k}_${u}`)),t=a.map(e=>e.value.trim());
+  if(a.some((e,i)=>e.validity.badInput||t[i]!==""&&!(Number(t[i])>=0)))return NaN;if(t.every(x=>x===""))return null;
+  return S.units==="imp"?(Number(t[0])*12+Number(t[1]))*IN:Number(t[0])}
+function form(){ // everything that is typed or chosen
+  const c=C();$("siPick").firstElementChild.textContent=S.cur[plant];
+  $("siMenu").innerHTML=names().map(n=>`<button type="button" role="menuitemradio" aria-checked="${n===S.cur[plant]}">${n}<small>${S.silos[plant][n].custom?"type your own sizes":L(S.silos[plant][n].hc)+" cylinder"}</small></button>`).join("");
+  $("siImp").setAttribute("aria-pressed",S.units==="imp");$("siMet").setAttribute("aria-pressed",S.units==="met");
+  $("siDep").innerHTML=fields("dep",c.dep,"Depth from hatch");
+  document.querySelectorAll("#silo [data-size]").forEach(e=>{const k=e.dataset.size;e.className=c.custom?"two":"";e.innerHTML=c.custom?fields(k,c[k],e.dataset.n):`<b>${L(c[k])}</b>`});
+  $("siMat").innerHTML=(c.mat?"":'<option value="">Choose</option>')+MATS.map(m=>`<option>${m[0]}</option>`).join("");$("siMat").value=c.mat;density();
+  $("siStep").innerHTML=STEPS[S.units].map((s,i)=>`<option value="${i}">${s[1]}</option>`).join("");$("siStep").value=S.step;
+  out(true)}
+
+// the density comes with the filler type; only Custom asks for one
+function density(){const c=C();$("siRhoAt").innerHTML=c.mat==="Custom"?`<label class="cap" for="siRho">Bulk density</label>${box("siRho",c.rho??"","t/m³","Bulk density, tonnes per cubic metre",.01)}`:c.mat?`<b>${f(c.rho,2)} t/m³</b>bulk density`:""}
+
+/* ---------- amounts ---------- */
+let rows=[],G=null;
+function out(jump){
+  const c=C(),okS=[c.hc,c.d,c.hk].every(v=>v>0),okR=c.rho>0,ok=okS&&okR,g=okS?c:null,T=okS?c.hc+c.hk:0,full=okS?vol(c,T):0;
+  const deep=okS&&c.dep>T+1e-6,has=ok&&c.dep!=null&&!isNaN(c.dep)&&!deep,v=has?vol(c,T-c.dep):0;
+  $("siDepAt").disabled=!okR;$("siTot").textContent=okS?L(T):"–";$("siCap").textContent=ok?`${f(full*c.rho,1)} t · ${f(full,2)} m³`:okS?f(full,2)+" m³":"–";
+  $("siTon").textContent=has?f(v*c.rho,1)+" t":"– t";
+  $("siFx").innerHTML=!okS?"<span>Type all three silo sizes below.</span>":!okR?`<span>${c.mat?"Type the bulk density first.":"Choose the filler type first."}</span>`:has?`<span><b>${f(v,2)} m³</b>volume</span><span><b>${f(v/full*100,0)}% full</b>of ${f(full*c.rho,1)} t</span><span><b>${L(Math.max(0,T-c.dep))}</b>filler height</span>`:deep?`<span>That is deeper than the silo. It is ${L(T)} from hatch to outlet.</span>`:c.dep==null?"<span>Measure from the hatch down to the filler and type it here.</span>":"<span>Type the depth as a number.</span>";
+  const st=STEPS[S.units][S.step][0];rows=[];
+  if(ok){const n=Math.min(2000,Math.floor(T/st+1e-9));for(let i=0;i<=n;i++)rows.push(i*st);if(rows.at(-1)<T-1e-6)rows.push(T)}
+  $("siNone").textContent=ok?"":!okS?"Type all three silo sizes to see the table.":c.mat?"Type the bulk density to see the table.":"Choose the filler type to see the table.";
+  let near=-1;if(has){let b=1e9;rows.forEach((d,i)=>{const e=Math.abs(d-c.dep);if(e<b){b=e;near=i}})}
+  $("siTab").tHead.rows[0].innerHTML=`<th>Depth from hatch</th><th>Depth (${S.units==="imp"?"m":"ft-in"})</th><th>Material height</th><th>Volume m³</th><th>Tonnes</th><th>Full</th>`;
+  $("siTab").tBodies[0].innerHTML=rows.map((d,i)=>{const w=vol(c,T-d);return `<tr${i===near?' class="hit"':""}><td><button type="button">${L(d)}<small>${L2(d)}</small></button></td><td>${L2(d)}</td><td>${L(T-d)}</td><td>${f(w,2)}</td><td>${f(w*c.rho,1)}</td><td>${f(w/full*100,0)}%</td></tr>`}).join("");
+  if(jump||near>=0){const s=$("siScroll"),r=$("siTab").tBodies[0].rows[near];s.scrollTop=r?r.offsetTop-s.clientHeight/2:0}
+  // the drawing: an empty silo until a depth is known
+  const m=MATS.find(x=>x[0]===c.mat)||MATS[4],same=G&&G.name===plant+S.cur[plant];
+  G=g?{name:plant+S.cur[plant],hc:c.hc,hk:c.hk,d:c.d,T,to:has?T-c.dep:0,h:same?Math.min(G.h,T):0,has,dep:c.dep,side:m[2],top:m[3]}:null;
+  if(still&&G)G.h=G.to;mesh();dims();kick()}
+
+/* ---------- drawing: the silo is a small set of meshes, so it turns smoothly on a phone ---------- */
+const cv=$("siPic").firstElementChild,sv=$("siPic").lastElementChild,EL=.2;
+const VS=`attribute vec3 p,n;attribute float k;uniform vec4 V;uniform float A;varying vec3 N,P;varying float K;
+void main(){mat3 M=mat3(cos(A),0,-sin(A),0,1,0,sin(A),0,cos(A));vec3 q=M*p;N=M*n;P=p;K=k;gl_Position=vec4(q.x*V.x+V.w,(q.y*${Math.cos(EL)}-q.z*${Math.sin(EL)})*V.y+V.z,-(q.y*${Math.sin(EL)}+q.z*${Math.cos(EL)})*.004,1);}`;
+const FS=`precision highp float;varying vec3 N,P;varying float K;uniform float W,Y,R;uniform vec3 c1,c2;
+const vec3 rd=vec3(0,-${Math.sin(EL)},-${Math.cos(EL)});
+vec3 env(vec3 d){vec3 c=mix(vec3(.05,.08,.19),vec3(.30,.40,.66),smoothstep(-.5,.9,d.y));c+=vec3(1.5,1.53,1.6)*smoothstep(.62,.74,d.y)*(1.-smoothstep(.9,.98,d.y));c+=vec3(1.1,1.15,1.3)*(1.-smoothstep(.04,.10,abs(d.x-.72)))*smoothstep(-.3,.1,d.y);c+=vec3(.5,.62,1.)*(1.-smoothstep(.02,.16,abs(d.x+.8)))*smoothstep(-.4,.2,d.y);return c;}
+float hsh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hsh(i),hsh(i+vec2(1,0)),f.x),mix(hsh(i+vec2(0,1)),hsh(i+vec2(1,1)),f.x),f.y);}
+vec3 steel(vec3 n,float k){float l=.5+.5*dot(n,normalize(vec3(-.35,.85,.5)));return vec3(.62,.66,.74)*l*l*k+env(reflect(rd,n))*.42*k;}
+vec3 tone(vec3 c){return c/(1.+max(max(c.r,c.g),c.b)*.28)*1.16;}
+void main(){vec3 n=normalize(N),k;float a=1.;
+ if(W<.5){k=K<1.5?steel(n,1.05):K<2.5?steel(n,.62):steel(n,1.15)+.12;}                       // steel parts
+ else if(W<1.5){if(dot(n,rd)<0.)discard;vec3 b=-n;k=vec3(.60,.66,.80)*(.42+.36*(.5+.5*dot(b,normalize(vec3(.3,.5,.8)))))+env(reflect(rd,b))*.12;k*=.75+.25*smoothstep(0.,1.2,P.y-Y);} // inside of the far wall
+ else if(W<2.5){vec2 g=K>.5?P.xz*3.:vec2(atan(P.z,P.x)*R*4.4,P.y*5.);float s=ns(g*2.6)*.5+ns(g*7.)*.5+20.;s-=20.;
+  if(K>.5){vec2 q=P.xz*1.8;float h=ns(q+50.);n=normalize(n+vec3(h-ns(q+vec2(50.25,50.)),0,h-ns(q+vec2(50.,50.25)))*.9);}
+  float l=.5+.5*dot(n,normalize(vec3(-.45,.6,.65)));k=(K>.5?c2*(.86+.26*s):c1*(.82+.34*s))*(.22+.95*l*l);if(K<.5)k+=vec3(.2)*(1.-smoothstep(0.,.09,abs(P.y-Y)));}  // filler
+ else if(W<3.5){if(dot(n,rd)>0.)discard;float fr=.045+.955*pow(1.-max(dot(-rd,n),0.),5.);k=env(reflect(rd,n))*(fr*.8+.03)+vec3(.5,.54,.62)*(1.-smoothstep(0.,.10,abs(atan(n.x,n.z)+.55)))*.42;a=.06;} // glass in front
+ else if(W<4.5){k=steel(n,.9)*.42;a=.42;}                                                      // roof
+ else{float r=length(P.xz)/R;gl_FragColor=vec4(0,0,0,.6*(1.-smoothstep(.3,1.6,r)));return;}   // shadow on the ground
+ gl_FragColor=vec4(tone(k),a);}`;
+let gl=null,U={},B={},m=0,cx=0,theta=.75,run=0,last=0,on=true,q=0,qf="";
+function init(){
+  gl=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:true,powerPreference:"low-power"});if(!gl)return;
+  const P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost()){console.warn(gl.getShaderInfoLog(h));gl=null;return}gl.attachShader(P,h)}
+  ["p","n","k"].forEach((a,i)=>gl.bindAttribLocation(P,i,a));gl.linkProgram(P);gl.useProgram(P);for(const n of["V","A","W","Y","R","c1","c2"])U[n]=gl.getUniformLocation(P,n);
+  for(const n of["ext","shell","fill","cap","floor"])B[n]={b:gl.createBuffer(),n:0};for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
+  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0)}
+const put=(n,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,B[n].b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),n==="fill"?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);B[n].n=a.length/7};
+function lathe(o,pts,k,seg=64){ // turn a line of [radius, height] round the axis
+  for(let j=0;j+1<pts.length;j++){const[r0,y0]=pts[j],[r1,y1]=pts[j+1],l=Math.hypot(r1-r0,y1-y0)||1,nr=(y0-y1)/l,ny=(r1-r0)/l;
+    for(let i=0;i<seg;i++){const a=i/seg*6.283185,b=(i+1)/seg*6.283185,V=(r,y,t)=>o.push(r*Math.sin(t),y,r*Math.cos(t),nr*Math.sin(t),ny,nr*Math.cos(t),k);
+      V(r0,y0,a);V(r1,y1,a);V(r1,y1,b);V(r0,y0,a);V(r1,y1,b);V(r0,y0,b)}}}
+function tube(o,a,b,r,k,sides=6){
+  const d=b.map((x,i)=>x-a[i]),l=Math.hypot(...d)||1,w=d.map(x=>x/l),h=Math.abs(w[1])>.9?[1,0,0]:[0,1,0],X=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
+  let u=X(w,h);const ul=Math.hypot(...u);u=u.map(x=>x/ul);const v=X(w,u),N=t=>u.map((x,i)=>x*Math.cos(t)+v[i]*Math.sin(t)),P=(c,n)=>o.push(c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r,...n,k);
+  for(let i=0;i<sides;i++){const n=N(i/sides*6.283185),e=N((i+1)/sides*6.283185);P(a,n);P(b,n);P(b,e);P(a,n);P(b,e);P(a,e)}}
+const wall=(g,R,y=0)=>-g.hc>=y?[[R*(y+g.T)/g.hk,y],[0,-g.T]]:[[R,y],[R,-g.hc],[0,-g.T]];
+let built="";
+function mesh(){
+  if(!gl||!G)return;const key=[G.hc,G.hk,G.d].join();if(key===built)return;built=key;
+  const R=G.d/2,T=G.T,hc=G.hc,gy=-T-.55,o=[],band=(y,w,e=.045)=>lathe(o,[[R-.02,y+w],[R+e,y+w],[R+e,y-w],[R-.02,y-w]],1);
+  band(-.04,.09);band(-hc,.1);for(let y=-2.3;y>-hc+.7&&o.length<9e5;y-=Math.max(2.3,hc/12))band(y,.035,.035);
+  const hr=Math.min(.42,R*.5);lathe(o,[[0,.36],[hr,.36],[hr,-.02]],1,28);
+  for(let i=0;i<4;i++){const s=[1,1,-1,-1][i],t=[1,-1,-1,1][i],k=(R+.13)*.7071,yb=-hc-G.hk*.55;tube(o,[s*k,-hc+.3,t*k],[s*k*1.07,gy,t*k*1.07],.1,2,10);
+    const n=[[1,1],[1,-1],[-1,-1],[-1,1]][(i+1)%4];tube(o,[s*k*1.03,yb,t*k*1.03],[n[0]*k*1.03,yb,n[1]*k*1.03],.05,2)}
+  const rr=R-.06;for(let i=0;i<12;i++){const a=i/12*6.283185;tube(o,[rr*Math.cos(a),0,rr*Math.sin(a)],[rr*Math.cos(a),.95,rr*Math.sin(a)],.025,3,5)}
+  for(const y of[.5,.95])for(let i=0;i<40;i++){const a=i/40*6.283185,b=(i+1)/40*6.283185;tube(o,[rr*Math.cos(a),y,rr*Math.sin(a)],[rr*Math.cos(b),y,rr*Math.sin(b)],.028,3,5)}
+  // ladder with its cage
+  const z=R+.2;for(const s of[-1,1])tube(o,[s*.25,1.05,z],[s*.25,gy,z],.032,3);
+  const dr=Math.max(.34,T/60),dh=Math.max(.95,T/20);for(let y=.9;y>gy+.1;y-=dr)tube(o,[-.25,y,z],[.25,y,z],.02,3,4);
+  const low=Math.min(.4,-T+1.2);for(let y=.95;y>low;y-=dh)for(let i=0;i<10;i++){const a=i/10*Math.PI,b=(i+1)/10*Math.PI;tube(o,[.4*Math.cos(a),y,z+.4*Math.sin(a)],[.4*Math.cos(b),y,z+.4*Math.sin(b)],.022,3,4)}
+  for(const a of[.785,1.571,2.356])tube(o,[.4*Math.cos(a),.95,z+.4*Math.sin(a)],[.4*Math.cos(a),low,z+.4*Math.sin(a)],.018,3,4);
+  put("ext",o);const s=[];lathe(s,wall(G,R),0,80);put("shell",s);const c=[];lathe(c,[[0,0],[R,0]],0,80);put("cap",c);
+  const x=[],e=R*1.7;for(const[a,b]of[[-e,-e],[e,-e],[e,e],[-e,-e],[e,e],[-e,e]])x.push(a,gy,b,0,1,0,0);put("floor",x);qf=""}
+function filler(){ // rebuilt while the level moves
+  const y=G.h-G.T,key=built+G.h.toFixed(4);if(key===qf)return;qf=key;const o=[];
+  if(G.h>.01){const p=wall(G,Math.max(.05,G.d/2-.05),y);lathe(o,p,0,64);lathe(o,[[0,y],[p[0][0]*.5,y],[p[0][0],y]],1,64)}put("fill",o)}
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!gl)return;const r=Math.min(devicePixelRatio||1,2)-q,X=Math.round(w*r),Y=Math.round(h*r);if(cv.width!==X||cv.height!==Y){cv.width=X;cv.height=Y}
+  gl.viewport(0,0,X,Y);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(!G)return;filler();
+  const gy=-G.T-.55,R=G.d/2;gl.uniform4f(U.V,2*m/w,2*m/h,-1+2*(10+.75*m)/h-gy*Math.cos(EL)*2*m/h,2*cx/w-1);gl.uniform1f(U.A,theta);gl.uniform1f(U.R,R);gl.uniform1f(U.Y,G.h-G.T);gl.uniform3fv(U.c1,G.side);gl.uniform3fv(U.c2,G.top);
+  const go=(n,W)=>{if(!B[n].n)return;gl.bindBuffer(gl.ARRAY_BUFFER,B[n].b);gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(2,1,gl.FLOAT,false,28,24);gl.uniform1f(U.W,W);gl.drawArrays(gl.TRIANGLES,0,B[n].n)};
+  gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);go("floor",5);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);go("ext",0);go("shell",1);go("fill",2);
+  gl.enable(gl.BLEND);gl.depthMask(false);go("cap",4);go("shell",3);gl.depthMask(true)}
+function dims(){ // sizes and depth, drawn over the picture
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(!G){sv.innerHTML="";draw();return}
+  const ce=Math.cos(EL),lw=Math.max(...[L(G.hc),L2(G.hc),L(G.hk),L2(G.hk)].map(s=>s.length))*6.4+26,r=G.d/2,out=r+.68; // ladder and cage reach past the wall
+  m=Math.min((h-84)/(G.T+1.9+r*.12),(w-lw)/(r+out));cx=lw+r*m+(w-lw-(r+out)*m)*.35;
+  const y=v=>h-10-.75*m-(G.T+.55-v)*m*ce,y0=y(0),yj=y(G.hc),yb=y(G.T),x=cx-r*m-11,top=y(-.95)-r*m*Math.sin(EL)-9,t=(X,Y,s,z,a,c)=>`<text x="${X}" y="${Y}" text-anchor="${a}" font-size="${z}" fill="${c}">${s}</text>`,two=(Y,v)=>t(x-8,Y-1,L(v),13,"end","#fff")+t(x-8,Y+14,L2(v),12,"end","#a9b8e0");
+  const tip=G.has?y0+(G.dep)*m*ce:0;
+  sv.innerHTML=`<g fill="none" stroke="#cdd8f7" stroke-width="1.200"><path d="M${x} ${y0}V${yb}M${x-5} ${y0}h10M${x-5} ${yj}h10M${x-5} ${yb}h10M${cx-r*m} ${top-5}v10M${cx+r*m} ${top-5}v10M${cx-r*m} ${top}H${cx+r*m}"/>${G.has&&tip-y0>24?`<path stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M${cx} ${y0+7}V${tip-4}m-5-6 5 6 5-6"/>`:""}</g>${two((y0+yj)/2,G.hc)}${two((yj+yb)/2,G.hk)}${t(cx,top-22,"Ø "+L(G.d),13,"middle","#fff")}${t(cx,top-8,L2(G.d),12,"middle","#a9b8e0")}`
+   +(gl?"":flat(x,y0,yj,yb,y));sv.setAttribute("aria-label",`Silo ${S.cur[plant]}, ${L(G.T)} high`+(G.has?`, filler ${L(G.dep)} below the hatch`:""));draw()}
+const flat=(x,y0,yj,yb,y)=>{const r=G.d/2*m,l=y(G.T-G.to),s=(a,c)=>`<path d="${a}" ${c}/>`,rr=Math.min(1,G.to/G.hk)*r; // simple picture for a browser without 3D
+  return s(`M${cx-r} ${y0}V${yj}L${cx} ${yb}L${cx+r} ${yj}V${y0}Z`,'fill="#93a3c4" stroke="#e8edf8" stroke-width="2"')+(G.to>.01?s(`M${cx-rr} ${l}${G.to>G.hk?`V${yj}`:""}L${cx} ${yb}L${cx+rr} ${G.to>G.hk?yj:l}V${l}Z`,'fill="#857f76"'):"")};
+let slow=0;
+const showing=()=>!$("silo").hidden&&!$("app").hidden;
+const kick=()=>{if(!run&&showing()){last=0;run=requestAnimationFrame(tick)}};
+function tick(now){run=0;if(!showing()||!G||!gl)return;
+  if(last&&now-last<30){run=requestAnimationFrame(tick);return}
+  const dt=last?Math.min(.06,(now-last)/1000):0;if(dt>=.055&&q<1&&++slow>25){q=Math.min(1,q+.5);if((devicePixelRatio||1)-q<1)q=0;slow=0}last=now;if(spin)theta=(theta+dt*.32)%6.283185;
+  const d=G.to-G.h,mv=Math.abs(d)>.004;G.h=mv?G.h+d*Math.min(1,dt*3.2+.001):G.to;if(on)draw();if(on&&spin||mv)run=requestAnimationFrame(tick)}
+cv.addEventListener("webglcontextlost",e=>e.preventDefault());cv.addEventListener("webglcontextrestored",()=>{built=qf="";init();mesh();dims()});
+
+/* ---------- what the buttons do ---------- */
+const menu=o=>{$("siMenu").hidden=!o;$("siPick").setAttribute("aria-expanded",o)};
+$("siPick").addEventListener("click",()=>{menu($("siMenu").hidden);if(!$("siMenu").hidden)$("siMenu").querySelector("[aria-checked=true]").focus()});
+$("siMenu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.cur[plant]=names()[[...$("siMenu").children].indexOf(b)];menu(false);form();$("siPick").focus()});
+$("siMenu").addEventListener("keydown",e=>{const a=[...$("siMenu").children],i=a.indexOf(document.activeElement),j={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:a.length-1}[e.key];if(j!=null){e.preventDefault();a[(j+a.length)%a.length].focus()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("siMenu").hidden){menu(false);$("siPick").focus()}});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".siBar"))menu(false)});
+const unit=u=>{if(S.units===u)return;S.units=u;S.step=0;form()};$("siImp").addEventListener("click",()=>unit("imp"));$("siMet").addEventListener("click",()=>unit("met"));
+$("silo").addEventListener("input",e=>{const c=C(),k=/^si_([a-z]+)_/.exec(e.target.id)?.[1];
+  if(k){c[k]=read(k);out()}
+  else if(e.target.id==="siMat"){c.mat=e.target.value;c.rho=MATS.find(x=>x[0]===c.mat)?.[1]??null;e.target.querySelector('[value=""]')?.remove();density();out(true)}
+  else if(e.target.id==="siRho"){const v=parseFloat(e.target.value);c.rho=v>0?v:null;out()}
+  else if(e.target.id==="siStep"){S.step=+e.target.value;out(true)}});
+$("siTab").tBodies[0].addEventListener("click",e=>{const r=e.target.closest("tr");if(!r||String(getSelection()))return;C().dep=rows[r.sectionRowIndex];const s=$("siScroll").scrollTop,kb=e.detail===0;$("siDep").innerHTML=fields("dep",C().dep,"Depth from hatch");const i=r.sectionRowIndex;out();$("siScroll").scrollTop=s;if(kb)$("siTab").tBodies[0].rows[i].querySelector("button").focus({preventScroll:true})});
+let mt=0;const say=t=>{$("siMsg").textContent=t;clearTimeout(mt);mt=setTimeout(()=>$("siMsg").textContent="",5000)};
+$("siCopy").addEventListener("click",async()=>{const c=C();if(!rows.length){say("There is no table to copy yet.");return}const T=c.hc+c.hk,full=vol(c,T);
+  const t=[S.cur[plant],["Depth from hatch","Depth (other unit)","Material height","Volume (m³)","Tonnes","% full"].join("\t"),...rows.map(d=>{const v=vol(c,T-d);return[L(d),L2(d),L(T-d),v.toFixed(2),(v*c.rho).toFixed(1),(v/full*100).toFixed(0)+"%"].join("\t")})].join("\n");
+  try{await navigator.clipboard.writeText(t);say("Table copied. Paste it into Excel.")}catch(e){say("Copy was blocked by the browser.")}});
+
+/* ---------- tabs ---------- */
+function tab(t){const s=t==="silo"&&!!PLANT_SILOS[plant];S.tab=s?"silo":"";document.body.classList.toggle("on-silo",s);$("silo").hidden=!s;
+  $("tabT").setAttribute("aria-selected",!s);$("tabS").setAttribute("aria-selected",s);$("tabT").tabIndex=s?-1:0;$("tabS").tabIndex=s?0:-1;menu(false);if(s){if(!gl&&!built)init();form()}}
+for(const[id,t]of[["tabT",""],["tabS","silo"]])$(id).addEventListener("click",()=>{tab(t);scrollTo(0,0)});
+$("tabs").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){const s=$("silo").hidden;tab(s?"silo":"");$(s?"tabS":"tabT").focus()}});
+addEventListener("plant",e=>{plant=e.detail.id;const a=PLANT_SILOS[plant];$("tabs").hidden=!a;document.body.classList.toggle("has-silo",!!a);
+  if(a&&!S.silos[plant]){S.silos[plant]={...Object.fromEntries(a.map(x=>[x[0],blank(...x.slice(1))])),Custom:blank(30,9,7,true)};S.cur[plant]=a[0][0]}
+  tab("")}); // a plant always opens on its tanks
+addEventListener("spin",e=>{spin=e.detail;kick()});
+for(const t of["paste","drop"])addEventListener(t,e=>{if(showing()){e.stopImmediatePropagation();if(t==="drop")e.preventDefault()}},true); // a slip photo belongs to the Tanks tab
+new ResizeObserver(()=>{if(showing())dims()}).observe($("siPic"));
+new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on)kick()}).observe($("siPic"));
+// only for a reload by a new version of the page inside Claude
+window.siloKeep=()=>S;window.siloBack=d=>{if(d?.silos&&d.cur)S={...S,...d};if(plant){const t=S.tab;tab(t)}};if(window.siloWas)siloBack(window.siloWas);
 }
 </script>
 <script>

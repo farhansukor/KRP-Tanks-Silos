@@ -14,6 +14,15 @@ The site opens on a plant picker: swipe between Kajang MP, Rawang and LCCT. Kaja
 
 A bitumen level written without its point is understood (45 = 4.5 ft). Every amount is copied from the plant's own conversion tables: bitumen at every 1/4 ft up to 8 ft, LFO and diesel at every 1 cm. A level with no line in the table is marked for checking instead of being estimated.
 
+### Filler silo
+
+The **Filler silo** tab turns the depth from the hatch into tonnes for the four Kajang MP silos (P3A - F1, P3A - F2, P3 - F2, P3 - F3) or a custom size, in feet and inches or metres.
+
+1. Choose the silo and the filler type. The bulk density of the filler is shown underneath; **Custom** asks for one.
+2. Type the depth from the hatch down to the filler.
+
+The tonnes, volume and filler height are worked out from the silo's size, and the depth table can be copied into Excel. Filler is not part of the stock report. Rawang and LCCT have no silo tab yet, because their silos have other sizes.
+
 ## Rawang
 
 1. Copy the worker's WhatsApp message (`B1-114`, `R1-224`, `D-152`), tap **Paste message** and check the preview.
