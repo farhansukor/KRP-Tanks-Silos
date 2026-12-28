@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Horizontal Tank Converter</title>
-<meta name="claude:search" content="Daily tank stock report for 13 horizontal tanks holding bitumen, LFO (R.F.O) and diesel. Scan a photo of the handwritten stock slip and a built-in digit reader, running on the device, fills glass-fronted 3D tanks that turn on a deep blue showroom floor. Check each reading beside the handwriting, then copy or share a dated summary in tonnes and litres. A second tab turns the depth in a filler silo into tonnes. Also known as a tank dip, dipstick or stock take calculator.">
+<meta name="claude:search" content="Daily tank stock report for 13 horizontal tanks holding bitumen, LFO (R.F.O) and diesel. Scan a photo of the handwritten stock slip and a built-in digit reader, running on the device, fills glass-fronted 3D tanks that turn on a deep blue showroom floor. Choose the bitumen type in each tank and get a stock slip picture, then copy or share a dated summary in tonnes and litres. A second tab turns the depth in a filler silo into tonnes. Also known as a tank dip, dipstick or stock take calculator.">
 <meta name="theme-color" content="#0c1637">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +142,26 @@ dialog::backdrop{background:#060b1ec4}
 /* a plant with few tanks: one row on a computer, two on a phone */
 @media(max-width:520px){#farm.few h3 b{white-space:nowrap}#farm.few .fuel h3 b{font-size:21px}}#farm.few #gB{--w:33.333%}#farm.few #gL{--w:50%}#farm.few #gD{--w:100%}#farm.few .fuel{grid-template-columns:2fr 1fr;gap:0 18px}#farm.few #gD .view{width:100%}
 @media(min-width:861px){#farm.few{display:grid;grid-template-columns:3fr 2fr 1fr;gap:0 36px}#farm.few .fuel{display:contents}}
+/* bitumen type of each tank, and the slip image */
+#bt{background:var(--panel);border-radius:20px;padding:clamp(18px,2.4vw,30px);margin-top:28px}
+.bRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:12px;align-items:center;min-height:64px;border-top:1px solid var(--line)}.bRow b{display:block;font-weight:600}.bRow small{color:var(--mute);font-size:15px}
+#btRows{margin-top:14px;border-bottom:1px solid var(--line)}
+.bRow button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 14px;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);border-radius:14px;background:var(--bg);font-weight:600}.bRow button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bRow button.no{color:var(--mute);font-weight:400}.bRow svg{flex:none;width:13px;height:9px;fill:none;stroke:currentColor;stroke-width:2}
+#btSum{display:grid;gap:8px;margin:14px 0 0}#btSum div{display:flex;justify-content:space-between;gap:12px}#btSum dt{overflow-wrap:anywhere}#btSum dd{margin:0;font-weight:600;white-space:nowrap}
+.bRow{position:relative}.bRow>button{min-height:48px}
+.bMenu{position:absolute;right:0;top:calc(100% - 4px);z-index:6;width:min(230px,100%);overflow:auto;padding:6px;border:1px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:16px;background:var(--bg);box-shadow:0 18px 40px -12px #000a}.bMenu.up{top:auto;bottom:calc(100% - 4px)}
+.bRow .bMenu button{min-height:44px;border:0;border-radius:11px;padding:0 12px;background:none;justify-content:flex-start;font-weight:500}.bRow .bMenu button:hover,.bRow .bMenu button:focus-visible{background:var(--panel)}.bRow .bMenu [aria-selected=true]{background:var(--ink)!important;color:var(--bg)}
+.bOwn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:4px}.bOwn[hidden]{display:none}.bOwn input{margin:0}.bRow .bMenu .bOwn .btn{background:var(--ink);color:var(--bg);width:auto;padding:0 14px;min-height:46px}
+#bqDlg{padding:22px;overflow:auto}#bqDlg h2{outline:0;font:600 24px/1.2 var(--head)}#bqDlg p{color:var(--mute);margin:6px 0 12px}#bqDlg .bRow{min-height:60px}#bqDlg .btn{width:100%;margin-top:18px;min-height:54px}
+.go{display:grid;gap:10px}.go.four{grid-template-columns:1fr 1fr}.pst{min-height:58px;padding:0 24px;border-radius:29px;border:1px solid #ffffff66;background:none;color:#fff;font-weight:600;font-size:17px;white-space:nowrap}.pst:hover{background:#ffffff1a}.four .pst,.go.four .scan{min-height:52px}
+.tanks small i{display:block;font-style:normal;color:#fff;font-weight:500}
+#imDlg{padding:22px;overflow:auto}#imDlg h2{outline:0;font:600 24px/1.2 var(--head)}#imDlg p{margin:8px 0 14px;color:var(--mute)}#imDlg img{display:block;max-width:100%;max-height:46vh;margin:0 auto;border-radius:12px}#imDlg #imWhy{font-size:13px;margin:10px 0 0;text-align:center}#imDlg .two{margin-top:14px;grid-template-columns:1fr 1.4fr}
+@media(max-width:860px){.go{display:none!important}html:has(body.dock4){scroll-padding-bottom:140px}.dock.four{grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}.dock.four button{min-height:48px!important;font-size:16px;padding:0 4px!important;white-space:nowrap}body.in-app.dock4{padding-bottom:128px}body.dock4 #toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
+.paper .more .btn{flex:1 1 auto}#slipBtns{margin-top:10px}#slipImg{display:block;width:100%;max-width:460px;height:auto;margin:16px auto 0;border-radius:16px}#slipTip{margin-top:10px;font-size:14px;color:var(--mute);text-align:center}
+#mgOut li:first-child:nth-last-child(n+10),#mgOut li:first-child:nth-last-child(n+10)~li{padding-block:3px}#msgDlg .two{position:sticky;bottom:0;padding:10px 0 2px;background:var(--bg)}
+/* Farhan, 2026-12-28: the four main buttons red, the buttons beside the report and slip white */
+.go.four .pst,.dock.four button:not(.scan){border:0;background:linear-gradient(#ee2f3a,#d11823);color:#fff;box-shadow:0 1px 0 #ffffff55 inset,0 14px 30px -10px #00000090}.go.four .pst:hover,.go.four .scan:hover,.dock.four button:hover{filter:brightness(1.08)}
+.paper .more .btn,.paper .more .btn:hover{background:#fff;color:#0d1734;border-color:#b9c2d6}.paper .more .btn:hover{border-color:#0d1734}
 /* ---------- filler silo tab ---------- */
 #tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:26px;background:#0c163799;border:1px solid #ffffff2e;width:300px}
 #tabs button{height:44px;border:0;border-radius:22px;background:none;color:#cdd8f7;font-weight:600;font-size:16px}#tabs [aria-selected=true]{background:#fff;color:#0d1734}
@@ -215,7 +235,7 @@ body.on-silo .lead,body.on-silo #farm,body.on-silo .desk,body.on-silo .dock{disp
 <div id="siScroll" tabindex="0" role="region" aria-label="Depth to tonnes table"><table id="siTab"><thead><tr></tr></thead><tbody></tbody></table><p id="siNone"></p></div><p id="siMsg" role="status"></p></div>
 </div>
 <div class="lead"><div><h2 id="when"></h2><p id="msg" role="status"></p></div>
-<button type="button" class="scan"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 9h10M7 12h10M7 15h6"/></svg><span>Scan stock slip</span></button></div>
+<div class="go"><button type="button" class="scan"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 9h10M7 12h10M7 15h6"/></svg><span>Scan Slip</span></button><button type="button" class="pst" id="pst">Paste Levels</button><button type="button" class="pst" id="cp3">Copy Report</button><button type="button" class="pst" id="cpI">Copy Image</button></div></div>
 <div id="farm"><canvas id="gl" aria-hidden="true"></canvas>
 <div class="grp"><h3>Bitumen <b id="tB"></b></h3><div class="tanks" id="gB"></div></div>
 <div class="fuel"><div class="grp"><h3>LFO <b id="tL"></b></h3><div class="tanks" id="gL"></div></div><div class="grp"><h3>Diesel <b id="tD"></b></h3><div class="tanks" id="gD"></div></div></div>
@@ -226,21 +246,23 @@ body.on-silo .lead,body.on-silo #farm,body.on-silo .desk,body.on-silo .dock{disp
 <div class="cols">
 <div><h2 id="chkH">Check against the slip</h2><p class="sub" id="chkP">The handwriting is on the left, what was read is on the right. Tap a row to correct it.</p>
 <div class="list" id="list"></div><p id="off" hidden></p>
-<div class="more"><button type="button" class="btn" id="see" hidden>View slip photo</button><button type="button" class="btn" id="again" hidden>Read again with Claude</button><button type="button" class="btn" id="stop" hidden>Stop</button><button type="button" class="btn" id="clr">Clear all</button></div></div>
+<div class="more"><button type="button" class="btn" id="see" hidden>View slip photo</button><button type="button" class="btn" id="again" hidden>Read again with Claude</button><button type="button" class="btn" id="stop" hidden>Stop</button><button type="button" class="btn" id="clr">Clear all</button></div><div id="bt"><h2>Bitumen type</h2><p class="sub">Choose what is in each tank. This device remembers it.</p><div id="btRows"></div><dl id="btSum"></dl></div></div>
 <div class="paper"><h2>Stock report</h2>
 <div class="meta"><label>Date<input type="date" id="sDate"></label><label>Plant<input type="text" id="sTag" autocomplete="off"></label></div>
 <pre id="sum"></pre>
-<div class="more"><button type="button" class="btn main" id="cpS">Copy report</button><button type="button" class="btn" id="share" hidden>Share</button></div></div>
+<div class="more"><button type="button" class="btn main" id="cpS">Copy report</button><button type="button" class="btn" id="share" hidden>Share report</button></div><div id="slipBox"><div class="more" id="slipBtns"><button type="button" class="btn" id="slipCp">Copy Image</button><button type="button" class="btn" id="slipSh">Share slip image</button></div><img id="slipImg" alt="" hidden><p id="slipTip" hidden>You can also press and hold the picture to copy or share it.</p></div></div>
 </div>
 <p class="foot"><span id="how"></span> Amounts are taken from the plant's conversion tables.<span id="onDev"> The slip is read on this device.</span></p>
 </div></section>
 
-<div class="dock"><button type="button" class="scan"><span>Scan stock slip</span></button><button type="button" id="cp2">Copy report</button></div>
+<div class="dock"><button type="button" class="scan"><span>Scan Slip</span></button><button type="button" id="pst2">Paste Levels</button><button type="button" id="cp2">Copy Report</button><button type="button" id="cpI2">Copy Image</button></div>
 </main>
 
 <dialog id="sheet" aria-labelledby="shName"><form method="dialog"><h2 id="shName"></h2><div id="shPic"><i></i></div>
 <label for="shLv" id="shLab"></label><div class="step"><button type="button" id="dn" aria-label="Lower">−</button><input type="number" id="shLv" min="0" step="any" inputmode="decimal"><button type="button" id="up" aria-label="Higher">+</button></div>
 <div id="shOut" aria-live="polite"></div><div class="two"><button type="button" class="btn" id="shNo">Cancel</button><button type="submit" class="btn main" id="shOk">Confirm</button></div></form></dialog>
+<dialog id="imDlg" aria-labelledby="imT"><h2 id="imT" tabindex="-1" autofocus>Copying is blocked here</h2><p id="imTx"></p><img id="imPic" alt="Stock slip picture"><p id="imWhy"></p><div class="two"><button type="button" class="btn" id="imNo">Close</button><button type="button" class="btn main" id="imSv">Save slip image</button></div></dialog>
+<dialog id="bqDlg" aria-labelledby="bqT"><h2 id="bqT" tabindex="-1" autofocus>Which bitumen is in each tank?</h2><p>Change any that are different today.</p><div id="bqRows"></div><button type="button" class="btn main" id="bqOk">Done</button></dialog>
 <dialog id="pick" aria-labelledby="pkT"><h2 id="pkT" tabindex="-1" autofocus>Scan stock slip</h2>
 <button type="button" class="opt" id="live"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.700-2.500h6.600L17 8h3a1.500 1.500 0 0 1 1.500 1.500v8.500a1.500 1.500 0 0 1-1.500 1.500H4a1.500 1.500 0 0 1-1.500-1.500V9.500A1.500 1.500 0 0 1 4 8z"/><circle cx="12" cy="13.500" r="3.600"/></svg><span>Take photo<small>Open the camera</small></span></button>
 <div id="camNo" role="status" hidden><p></p><label class="btn">Use the phone's camera app<input type="file" id="cam" accept="image/*" capture="environment"></label></div>
@@ -468,12 +490,12 @@ buildTiles();
 function reportText(){
   const d=S.stock.date?S.stock.date.split("-").map(Number):null;
   const head=[d&&`${String(d[2]).padStart(2,"0")}/${String(d[1]).padStart(2,"0")}/${String(d[0]).slice(-2)}`,d&&["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(d[0],d[1]-1,d[2]).getDay()],S.stock.tag.trim()].filter(Boolean).join(", ");
-  return head+"\n"+["Bitumen","LFO","Diesel"].map(p=>"\n"+NAMES.filter(k=>SPECS[k].p===p).map(k=>{const c=conv(k);return `${p==="Bitumen"?"BIT":p} ${short(k)} = ${c.bad?"CHECK LEVEL":c.blank?(!SITES[site].slip&&S.stock.unsure.includes(k)?"CHECK LEVEL":""):!c.o?"NIL":isB(k)?c.o.toFixed(2)+"MT":c.o.toFixed(1)+"L"}`.trimEnd()}).join("\n")).join("\n")}
+  return head+"\n"+["Bitumen","LFO","Diesel"].map(p=>"\n"+NAMES.filter(k=>SPECS[k].p===p).map(k=>{const c=conv(k);return `${p==="Bitumen"?"BIT":p} ${short(k)} = ${c.bad?"CHECK LEVEL":c.blank?(!SITES[site].slip&&S.stock.unsure.includes(k)?"CHECK LEVEL":""):!c.o?"NIL":isB(k)?c.o.toFixed(2)+"MT"+typeTag(k):c.o.toFixed(1)+"L"}`.trimEnd()}).join("\n")).join("\n")}
 function render(){
   const st=S.stock,q=flagged(),any=NAMES.some(k=>!conv(k).blank);
   const d=st.date?new Date(st.date+"T00:00"):null;
   const dl=o=>d.toLocaleDateString("en-GB",o);$("when").innerHTML=d&&!isNaN(d)?`<span>${dl({weekday:"long"})},</span> <span>${dl({day:"numeric",month:"long",year:"numeric"})}</span>`:"Tank stock";
-  $("msg").textContent=st.note||(!any?SITES[site].slip?`Scan the stock slip and all ${NAMES.length} tanks fill themselves.`:`Paste the worker's WhatsApp message and all ${NAMES.length} tanks fill themselves.`:q.length?`${q.length} ${SITES[site].slip?(q.length>1?"levels were":"level was")+" hard to read":(q.length>1?"levels need":"level needs")+" checking"}. Tap the ${q.length>1?"tanks":"tank"} marked Check.`:NAMES.some(k=>conv(k).blank)?`${NAMES.filter(k=>conv(k).blank).length} ${SITES[site].slip?"tanks have no level on the slip":"tanks have no level in the message"}. The rest are ready.`:"All levels are in. The report is ready to copy.");
+  $("msg").textContent=st.note||(!any?SITES[site].slip?`Scan the stock slip or paste the worker's message, and all ${NAMES.length} tanks fill themselves.`:`Paste the worker's WhatsApp message and all ${NAMES.length} tanks fill themselves.`:q.length?`${q.length} ${SITES[site].slip?(q.length>1?"levels were":"level was")+" hard to read":(q.length>1?"levels need":"level needs")+" checking"}. Tap the ${q.length>1?"tanks":"tank"} marked Check.`:NAMES.some(k=>conv(k).blank)?`${NAMES.filter(k=>conv(k).blank).length} ${SITES[site].slip?"tanks have no level yet":"tanks have no level in the message"}. The rest are ready.`:"All levels are in. The report is ready to copy.");
   $("sDate").value=st.date||"";if($("sTag").value!==st.tag)$("sTag").value=st.tag;
   for(const [id,p,u,n] of [["tB","Bitumen","MT",2],["tL","LFO","L",1],["tD","Diesel","L",1]])$(id).textContent=f(NAMES.filter(k=>SPECS[k].p===p).reduce((a,k)=>a+(conv(k).o||0),0),n)+" "+u;
   for(const t of tiles){const c=conv(t.k);t.to=c.h;t.el.classList.toggle("chk",q.includes(t.k));
@@ -483,7 +505,7 @@ function render(){
   const off=NAMES.filter(k=>{const c=conv(k);return st.wr[k]!=null&&c.o!=null&&Math.abs(st.wr[k]-c.o)>(isB(k)?.15:10)});
   $("off").hidden=!off.length;$("off").textContent=off.length?"The operator wrote a different figure for "+off.map(k=>`${k} (${f(st.wr[k],isB(k)?2:1)}, table ${f(conv(k).o,isB(k)?2:1)})`).join(", ")+". The report uses the table figure.":"";
   $("how").textContent="Bitumen in tonnes"+(SITES[site].feet?" at density 1.00":"")+", LFO and diesel in litres."+(NAMES.some(fromTop)?" Bitumen is measured from the top hatch down to the surface, and 0 means empty; LFO and diesel by the wet part of the stick.":"")+(SITES[site].less?.Bitumen?` ${SITES[site].less.Bitumen} MT is taken off every bitumen tank.`:"")+" ";$("sum").textContent=reportText();$("clr").hidden=!any;
-  kick();save()}
+  slipUi();kick();save()}
 
 /* ---------- correcting one level ---------- */
 let cur=null;
@@ -503,6 +525,126 @@ $("cpS").addEventListener("click",copy);$("cp2").addEventListener("click",copy);
 $("share").hidden=!navigator.share;$("share").addEventListener("click",()=>navigator.share({text:reportText()}).catch(e=>{if(e.name!=="AbortError")copy()}));
 $("sDate").addEventListener("input",()=>{S.stock.date=$("sDate").value;render()});
 $("sTag").addEventListener("input",()=>{S.stock.tag=$("sTag").value;render()});
+
+/* ---------- bitumen type of each tank: remembered on this device, unlike the levels (Farhan, 2026-12-28) ---------- */
+const STD=["60/70","PG76","PG76FS","CRMA"],usual=k=>isB(k)?k==="Bitumen 1"?"PG76":"60/70":""; // until someone changes a tank (Farhan, 2026-12-28)
+let bitType={};try{bitType=JSON.parse(localStorage.getItem("bitTypes")||"{}")||{}}catch(e){}
+const tKey=s=>String(s).toUpperCase().replace(/\s+/g,""),typeOf=k=>typeof bitType[k]==="string"?bitType[k]:usual(k); // "" is a tank set to No type
+const sameName=s=>{s=s.trim().replace(/\s+/g," ").slice(0,14).trim();return [...STD,...NAMES.map(typeOf)].find(x=>x&&tKey(x)===tKey(s))||s}; // "pg 76" is PG76, and one spelling per custom name
+const typeTag=k=>SITES[site].slip&&typeOf(k)?` (${typeOf(k)})`:""; // "BIT T1 = 22.48MT (PG76)" in the text report (Farhan, 2026-12-28)
+const bits=()=>NAMES.filter(isB);
+function byType(){ // tonnes added up per type; a tank with stock but no type is kept apart
+  const m=new Map;for(const k of bits()){const c=conv(k);if(!c.o)continue;const n=typeOf(k),q=tKey(n);if(!m.has(q))m.set(q,{n,o:0});m.get(q).o+=c.o}
+  const at=g=>{const i=STD.indexOf(g.n);return g.n?i<0?9:i:99};return[...m.values()].sort((a,b)=>at(a)-at(b))}
+const pctOf=(k,c=conv(k))=>c.bad||c.blank?"":(c.o?Math.max(1,Math.round(c.o/fullOf(k)*100)):0)+"%";
+const LISTS=["btRows","bqRows"]; // the same rows on the page and in the question after a scan
+function slipUi(){
+  const on=!!SITES[site].slip;$("bt").hidden=$("slipBox").hidden=$("pst").hidden=$("pst2").hidden=$("cp3").hidden=$("cpI").hidden=$("cpI2").hidden=!on;for(const q of [".dock",".go"])document.querySelector(q).classList.toggle("four",on);document.body.classList.toggle("dock4",on);if(!on)return;
+  for(const t of tiles){const n=isB(t.k)?typeOf(t.k):"",p=pctOf(t.k);for(const x of [n,p&&p+" full"])if(x){const i=document.createElement("i");i.textContent=x;t.el.lastElementChild.append(i)} // under each turning tank (Farhan, 2026-12-28)
+    t.el.setAttribute("aria-label",[t.k,n,amount(t.k,conv(t.k)),p&&p+" full"].filter(Boolean).join(", ")+". Correct the level")}
+  const ink=NAMES.some(pic);$("chkH").textContent=ink?"Check against the slip":"Check the levels";$("chkP").textContent=ink?"The handwriting is on the left, what was read is on the right. Tap a row to correct it.":"Tap a row to correct it.";
+  const rows=bits().map(k=>{const n=typeOf(k);return `<div class="bRow"><span><b>${k}</b><small>${amount(k,conv(k))}</small></span><button type="button" data-b="${k}" class="${n?"":"no"}" aria-haspopup="listbox" aria-expanded="false" aria-label="${k} type: ${n?esc(n):"not chosen"}"><span>${n?esc(n):"Choose"}</span><svg viewBox="0 0 14 9" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></button></div>`}).join("");
+  for(const id of LISTS)$(id).innerHTML=rows;
+  $("btSum").innerHTML=byType().map(g=>`<div><dt>${g.n?esc(g.n)+" total":"Type not chosen"}</dt><dd>${f(g.o,2)} MT</dd></div>`).join("");
+  slipSoon()}
+/* the drop-down under a tank's button */
+let drop=null;
+function dropShut(focus){if(!drop)return;const {el,btn}=drop;drop=null;el.remove();btn.setAttribute("aria-expanded",false);if(focus)btn.focus()}
+function dropOpen(btn){
+  const k=btn.dataset.b,now=typeOf(k),own=[...new Set(bits().map(typeOf).filter(n=>n&&!STD.includes(n)))],el=document.createElement("div");dropShut();el.className="bMenu";
+  el.innerHTML=`<div role="listbox" aria-label="${k} type">`+[...STD,...own,""].map(n=>`<button type="button" role="option" data-n="${esc(n)}" aria-selected="${n===now}">${n?esc(n):"No type"}</button>`).join("")+`</div><button type="button" data-own>Custom</button><div class="bOwn" hidden><input type="text" maxlength="14" autocomplete="off" aria-label="Type the name" placeholder="Type the name"><button type="button" class="btn main" data-ok>OK</button></div>`;
+  btn.parentNode.append(el);btn.setAttribute("aria-expanded",true);drop={el,btn,k};
+  const b=btn.getBoundingClientRect(),dg=btn.closest("dialog"),box=dg?dg.getBoundingClientRect():{top:0,bottom:innerHeight-(document.querySelector(".dock").offsetHeight||0)},dn=box.bottom-b.bottom-14,up=b.top-box.top-14,over=dn<el.offsetHeight&&up>dn;
+  el.classList.toggle("up",over);el.style.maxHeight=Math.max(200,over?up:dn)+"px";el.querySelector('[aria-selected=true]')?.focus({preventScroll:true})}
+function dropSet(n){const {k,btn}=drop,id=btn.closest("#btRows,#bqRows").id;n=n&&sameName(n);bitType[k]=n;try{localStorage.setItem("bitTypes",JSON.stringify(bitType))}catch(e){}dropShut();render();$(id).querySelector(`[data-b="${k}"]`)?.focus({preventScroll:true})}
+for(const id of LISTS){
+  $(id).addEventListener("click",e=>{const t=e.target,own=()=>{const v=$(id).querySelector(".bOwn input");v.value.trim()?dropSet(v.value):v.focus()};
+    const b=t.closest("[data-b]"),n=t.closest("[data-n]");if(b)drop?.btn===b?dropShut():dropOpen(b);else if(n)dropSet(n.dataset.n);else if(t.closest("[data-ok]"))own();
+    else if(t.closest("[data-own]")){const w=$(id).querySelector(".bOwn");w.hidden=false;t.closest("[data-own]").hidden=true;w.firstElementChild.focus()}});
+  $(id).addEventListener("keydown",e=>{if(!drop)return;const it=[...drop.el.querySelectorAll("button,input")].filter(x=>x.offsetParent),i=it.indexOf(document.activeElement);
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();dropShut(true)}
+    else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();it[(i+(e.key==="ArrowDown"?1:-1)+it.length)%it.length].focus()}
+    else if(e.key==="Enter"&&e.target.matches("input")){e.preventDefault();if(e.target.value.trim())dropSet(e.target.value)}})}
+document.addEventListener("pointerdown",e=>{if(drop&&!drop.el.contains(e.target)&&!drop.btn.contains(e.target))dropShut()});
+/* asked straight after a scan or a pasted message */
+let bqThen=null;
+function askTypes(then){if(!SITES[site].slip||!bits().some(k=>conv(k).o)){then();return}bqThen=then;$("bqDlg").showModal()}
+$("bqDlg").addEventListener("close",()=>{dropShut();const t=bqThen;bqThen=null;t?.()});$("bqOk").addEventListener("click",()=>$("bqDlg").close());
+$("bqDlg").addEventListener("cancel",e=>{if(drop){e.preventDefault();dropShut(true)}});
+for(const id of ["pst","pst2"])$(id).addEventListener("click",()=>openMsg());
+
+/* ---------- the slip as a picture for the group chat ---------- */
+const TINT={"60/70":["#4b8dff",[.02,.10,.42],[.16,.44,1]],PG76:["#a57bff",[.16,.05,.42],[.55,.32,1]],PG76FS:["#33d6bd",[0,.22,.20],[.08,.78,.66]],CRMA:["#ff7ad1",[.40,.03,.24],[1,.30,.72]],"":["#8b98b8",[.08,.10,.15],[.34,.40,.53]],LFO:["",[.42,.12,.01],[1,.50,.12]],Diesel:["",[.42,.02,.06],[1,.24,.30]]};
+const OWN=[["#f3d64e",[.36,.27,0],[.95,.78,.14]],["#8fdc5a",[.09,.28,.03],[.42,.85,.22]],["#6fd3ff",[.02,.24,.36],[.30,.80,1]],["#e6e9f2",[.30,.32,.38],[.88,.90,.96]],["#c99a6b",[.20,.10,.04],[.70,.44,.24]],["#ff9d8a",[.40,.12,.08],[1,.52,.42]]];
+const tint=n=>{if(TINT[n])return TINT[n];const own=[...new Set(bits().map(typeOf).filter(x=>x&&!TINT[x]))];return OWN[Math.max(0,own.indexOf(n))%OWN.length]};
+const fullOf=k=>Math.PI*SPECS[k].d**2/4*SPECS[k].l*(isB(k)?1:1000); // the whole tank to the top, in the unit of its table
+let sg=null;
+function slipGL(){ // the same tank shader as on the page, on a canvas of its own
+  if(sg&&!sg.gl.isContextLost())return sg;const c=document.createElement("canvas");c.width=900;c.height=520;
+  const g=c.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,preserveDrawingBuffer:true});if(!g)return null;const P=g.createProgram();
+  for(const [t,s] of [[g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"],[g.FRAGMENT_SHADER,FS]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))return null;g.attachShader(P,h)}
+  g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(P,"a");g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+  const u={};for(const n of ["o","s","T","A","S","t","c1","c2"])u[n]=g.getUniformLocation(P,n);g.clearColor(0,0,0,0);return sg={gl:g,u,c}}
+function slipTank(x,k,X,Y,W,H){
+  const sp=SPECS[k],r=sp.d/2,h=conv(k).h,[,a,b]=tint(isB(k)?typeOf(k):sp.p),G=slipGL();
+  if(!G){const R=H*.44,cx=X+W/2,cy=Y+H/2;x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle="#0b1226";x.fill();x.clip();x.fillStyle=`rgb(${b.map(v=>Math.round(Math.sqrt(v)*255))})`;x.fillRect(X,cy+R-2*R*h/sp.d,W,H);x.restore();x.beginPath();x.arc(cx,cy,R,0,7);x.lineWidth=4;x.strokeStyle="#8fa0cc";x.stroke();return}
+  const g=G.gl,u=G.u,w=900,q=520,len=Math.max(...NAMES.filter(n=>SPECS[n].p===sp.p).map(n=>SPECS[n].l)),S0=Math.max((Math.hypot(len/2,r)+.15)/(w/q),r*.95+.5+len/2*.34);
+  g.viewport(0,0,w,q);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(u.o,0,0);g.uniform2f(u.s,w,q);g.uniform4f(u.T,r,sp.l/2,h-r,h>.002?1:0);g.uniform1f(u.A,.62);g.uniform1f(u.S,S0);g.uniform1f(u.t,0);g.uniform3fv(u.c1,a);g.uniform3fv(u.c2,b);g.drawArrays(g.TRIANGLES,0,3);x.drawImage(G.c,X,Y,W,H)}
+function slipDraw(){
+  const D='"Red Hat Display",system-ui,sans-serif',X='"Red Hat Text",system-ui,sans-serif',W=1080,CH=251,GAP=14,Q=2,gs=byType(),rows=Math.max(1,Math.ceil(gs.length/3));
+  const nB=bits(),nL=NAMES.filter(k=>SPECS[k].p==="LFO"),nD=NAMES.filter(k=>SPECS[k].p==="Diesel"),gh=n=>Math.ceil(n/3)*(CH+GAP)-GAP,hB=70+rows*104+gh(nB.length)+30,hL=24+gh(nL.length+1)+30,hD=24+gh(nD.length+1)+30;
+  const H=202+hB+20+hL+20+hD+48,c=document.createElement("canvas");c.width=W*Q;c.height=H*Q;const x=c.getContext("2d");x.scale(Q,Q);
+  const T=(s,X0,Y,z,w,col,fam=X,al="left",max)=>{x.textAlign=al;x.fillStyle=col;x.font=`${w} ${z}px ${fam}`;if(max){const m=x.measureText(s).width;if(m>max)x.font=`${w} ${z*max/m}px ${fam}`}x.fillText(s,X0,Y);return x.measureText(s).width};
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  // ground
+  x.fillStyle="#0a1124";x.fillRect(0,0,W,H);x.save();x.translate(918,-110);x.scale(1,.69);const gr=x.createRadialGradient(0,0,0,0,0,1500);gr.addColorStop(0,"#26479c");gr.addColorStop(.36,"#0f1a38");gr.addColorStop(.6,"#0a1124");x.fillStyle=gr;x.fillRect(-W,0,W*2,H*2);x.restore();
+  // heading and logo
+  const st=S.stock,dt=st.date?new Date(st.date+"T00:00"):null,dl=o=>dt.toLocaleDateString("en-GB",o);
+  T((st.tag.trim()+" stock slip").trim().replace(/^s/,"S"),48,108,60,700,"#fff",D,"left",740);if(dt&&!isNaN(dt))T(dl({weekday:"long"})+", "+dl({day:"numeric",month:"long",year:"numeric"}),49,153,30,400,"#b4c2e8");
+  const lw=204,lh=lw*LOGO.ar,lx=W-48-lw,ly=44,sub=ls=>{x.beginPath();for(const [s,g] of ls){const p=(q,i)=>[lx+q[i]*lw,ly+q[i+1]*lh];x.moveTo(...p(s,0));for(const q of g)q.length===2?x.lineTo(...p(q,0)):x.bezierCurveTo(...p(q,0),...p(q,2),...p(q,4));x.closePath()}};
+  x.save();x.shadowColor="#000a";x.shadowBlur=60;x.shadowOffsetY=30;rr(lx,ly,lw,lh,28);x.fillStyle="#213675";x.fill();x.restore();rr(lx-1,ly-1,lw+2,lh+2,29);x.lineWidth=2;x.strokeStyle="#ffffff50";x.stroke();sub(LOGO.w);x.fillStyle="#fff";x.fill("evenodd");sub(LOGO.r);x.fillStyle="#e91d27";x.fill();
+  let y=202;const card=h=>{rr(48,y,984,h,36);x.fillStyle="#ffffff0f";x.fill();x.lineWidth=1.500;x.strokeStyle="#ffffff24";x.stroke()},cx=i=>72+i%3*316;
+  const total=(X0,Y,v,u)=>{x.font=`700 52px ${D}`;const w=x.measureText(v).width;T(v,X0,Y,52,700,"#fff",D);T(u,X0+w+8,Y,27,500,"#b4c2e8")};
+  const cell=(k,i,y0)=>{const X0=cx(i),Y=y0+(i/3|0)*(CH+GAP),m=X0+152,q=conv(k),s=q.bad?"Check":q.blank?"–":q.o?f(q.o,isB(k)?2:1):"NIL";slipTank(x,k,X0-1,Y,306,177);
+    x.font=`700 40px ${D}`;const w=x.measureText(s).width,p=pctOf(k,q);x.font=`600 27px ${D}`;const pw=p?x.measureText(p).width+22:0,x0=m-(w+(p?pw+11:0))/2;
+    T(s,x0,Y+212,40,700,q.bad?"#ffd257":q.o?"#fff":"#93a2ca",D);if(p){rr(x0+w+11,Y+178,pw,40,12);x.fillStyle="#ffffff26";x.fill();T(p,x0+w+22,Y+207,27,600,"#fff",D)}
+    T(short(k)+(q.blank?" · no level":` · ${String(st.lv[k]).trim()} ${unit(k)}`),m,Y+247,26,400,"#b4c2e8",X,"center")};
+  // bitumen, one total for each type
+  card(hB);T("Bitumen",86,y+56,34,700,"#fff",D);gs.forEach((g,i)=>{const X0=cx(i)+14,Y=y+70+(i/3|0)*104;x.beginPath();x.arc(X0+10,Y+22,10,0,7);x.fillStyle=tint(g.n)[0];x.fill();T(g.n||"Type not chosen",X0+31,Y+32,28,400,"#dbe3f8",X,"left",250);total(X0,Y+84,f(g.o,2),"MT")});if(!gs.length)T(nB.some(k=>!conv(k).blank)?"NIL":"–",86,y+142,52,700,"#93a2ca",D);
+  nB.forEach((k,i)=>cell(k,i,y+70+rows*104));y+=hB+20;
+  for(const [n,ks,h] of [["LFO",nL,hL],["Diesel",nD,hD]]){card(h);T(n,86,y+124,34,700,"#fff",D);total(86,y+180,f(ks.reduce((a,k)=>a+(conv(k).o||0),0),1),"L");ks.forEach((k,i)=>cell(k,i+1,y+24));y+=h+20}
+  return c}
+let slipT=0,slipN=0,slipBlob=null,slipUrl="";
+const slipAny=()=>NAMES.some(k=>!conv(k).blank);
+async function slipMake(){const me=++slipN;await Promise.race([Promise.all(["700 40px","600 27px"].map(s=>document.fonts.load(s+' "Red Hat Display"')).concat(["400 26px","500 27px"].map(s=>document.fonts.load(s+' "Red Hat Text"')))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+  if(me!==slipN)return slipBlob;const b=await new Promise((r,j)=>slipDraw().toBlob(b=>b?r(b):j(new Error("no picture")),"image/png"));if(me!==slipN)return slipBlob;
+  const old=slipUrl;slipUrl=URL.createObjectURL(b);$("slipImg").src=slipUrl;$("slipImg").alt="Stock slip picture. "+reportText();$("slipImg").hidden=$("slipTip").hidden=false;if(old)URL.revokeObjectURL(old);return slipBlob=b}
+let slipP=null;
+function slipSoon(){clearTimeout(slipT);slipP=slipBlob=null;slipN++;if(!slipAny()){$("slipImg").hidden=$("slipTip").hidden=true;$("slipImg").removeAttribute("src");return}slipT=setTimeout(()=>{slipNow().catch(()=>{})},350)}
+const slipNow=()=>{clearTimeout(slipT);return slipP||(slipP=slipMake())};
+const slipName=()=>`${(S.stock.tag.trim()||"stock").replace(/[^\w-]+/g,"-")}-stock-slip-${S.stock.date||today()}.png`;
+const slipSaid=t=>{const n=flagged().length,m=byType().some(g=>!g.n);toast(n?`${t} ${n} ${n>1?"levels":"level"} still marked Check.`:m?`${t} Some tanks have no bitumen type.`:t)};
+const slipPut=async()=>{ // a finished picture first: some browsers refuse one that is still being made
+  const item=x=>navigator.clipboard.write([new ClipboardItem({"image/png":x})]);if(slipBlob)return item(slipBlob);
+  try{await item(slipNow())}catch(e){const b=await slipNow();await item(b)}};
+async function slipCopy(){
+  if(!slipAny()){toast("Fill in the tank levels first.");return}
+  try{await slipPut();slipSaid("Slip image copied. Paste it into your chat.")}
+  catch(e){ // blocked: show the picture with the ways that do work here
+    await slipNow().catch(()=>{});$("imPic").src=slipUrl;const app=!!window.claude,save=!$("slipSh").hidden;$("imSv").hidden=!save;$("imSv").textContent=$("slipSh").textContent;
+    $("imTx").textContent=(app?"This app does not let the page copy a picture. ":"This browser blocked copying the picture. ")+(save?canSend&&!app?"Share it straight to your group instead.":"Save it instead, then attach it in your group chat.":"Press and hold the picture, or take a screenshot.")+(app?" Copying needs the GitHub page, opened in Chrome.":"");
+    $("imWhy").textContent=e?.name?"Reason given: "+e.name:"";$("imDlg").showModal()}}
+for(const id of ["slipCp","cpI","cpI2"])$(id).addEventListener("click",slipCopy);$("imNo").addEventListener("click",()=>$("imDlg").close());$("imSv").addEventListener("click",()=>{$("imDlg").close();$("slipSh").click()});$("cp3").addEventListener("click",copy);
+let saver=null;const canSend=(()=>{try{return !!navigator.canShare?.({files:[new File([new Uint8Array(1)],"a.png",{type:"image/png"})]})}catch(e){return false}})();
+$("slipSh").textContent=canSend&&!window.claude?"Share slip image":"Save slip image";$("slipSh").hidden=!!window.claude;
+window.claude?.use?.("downloads").then(d=>{saver=d;$("slipSh").hidden=!d},()=>{});
+$("slipSh").addEventListener("click",async()=>{
+  if(!slipAny()){toast("Fill in the tank levels first.");return}
+  try{const b=await slipNow(),n=slipName();if(!b)return;
+    if(saver){await saver.save({filename:n,data:b});slipSaid("Slip image saved.")}
+    else if(canSend)await navigator.share({files:[new File([b],n,{type:"image/png"})]});
+    else{const a=document.createElement("a");a.href=slipUrl;a.download=n;a.click();slipSaid("Slip image saved.")}}
+  catch(e){if(e?.name!=="AbortError")toast("That did not work here. Press and hold the picture below instead.")}});
 $("clr").addEventListener("click",()=>{const old=S.stock,ou=url;S.stock={...blankStock(),tag:old.tag};url=null;photo=null;$("see").hidden=$("again").hidden=true;render();toast("All levels cleared.",()=>{S.stock=old;url=ou;$("see").hidden=!url;render()})});
 
 /* ---------- reading the slip ---------- */
@@ -527,7 +669,7 @@ async function readSlip(file){ // runs on this device, sends nothing anywhere
   if(url)URL.revokeObjectURL(url);url=next;
   fill(a.map(x=>x.v),null,NAMES.filter((k,i)=>a[i].p<SURE||a[i].raw<RAW),today(),im.map(inkPng));
   $("see").hidden=false;$("again").hidden=!sample;for(const t of tiles)t.h=0;kick();scrollTo({top:0,behavior:still?"auto":"smooth"});
-  if(NAMES.some(k=>old.lv[k]))toast("New slip read.",()=>{S.stock=old;$("see").hidden=$("again").hidden=true;render()})}
+  askTypes(()=>{if(NAMES.some(k=>old.lv[k]))toast("New slip read.",()=>{S.stock=old;$("see").hidden=$("again").hidden=true;render()})})}
 function fill(levels,written,unsure,date,img){
   const st={...blankStock(),date,tag:S.stock.tag,unsure};
   NAMES.forEach((k,i)=>{st.lv[k]=levels[i]==null?"":String(levels[i]);if(written)st.wr[k]=written[i];st.img[k]=img?img[i]:S.stock.img?.[k]});S.stock=st;render()}
@@ -543,7 +685,7 @@ $("slip").addEventListener("click",async e=>{
   catch(err){if(err?.name!=="AbortError")toast("The photos could not be opened. Open this page in Google Chrome and try again.")}});
 for(const id of ["cam","slip"])$(id).addEventListener("change",e=>{const x=e.target.files[0];e.target.value="";$("pick").close();if(x)readSlip(x)});
 addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>{e.preventDefault();const x=e.dataTransfer?.files[0];if(x)readSlip(x)});
-addEventListener("paste",e=>{const t=e.clipboardData?.getData("text");if(!$("app").hidden&&!SITES[site].slip&&t&&!e.target.closest?.("input,textarea")&&readMsg(t).n){openMsg(t);return}const x=[...(e.clipboardData?.files||[])].find(q=>q.type.startsWith("image/"));if(x)readSlip(x)});
+addEventListener("paste",e=>{const t=e.clipboardData?.getData("text");if(!$("app").hidden&&$("farm").offsetParent&&t&&!e.target.closest?.("input,textarea")&&readMsg(t).n){openMsg(t);return}const x=[...(e.clipboardData?.files||[])].find(q=>q.type.startsWith("image/"));if(x)readSlip(x)});
 $("see").addEventListener("click",()=>{$("ph2").src=url;$("photo").showModal()});$("phNo").addEventListener("click",()=>$("photo").close());
 
 /* ---------- reading a worker's WhatsApp message (B1-114, R1-224, D-152) ---------- */
@@ -576,7 +718,7 @@ function readMsg(text){
           if(z&&count(L.p)===1&&z[2]!=="1"&&/^ *$/.test(z[1])&&/^ *(?:CM)?[ .,]*$/.test(s.slice(i+z[0].length)))z=null; // D 3 is 3 cm, there is no diesel tank 3
           if(z){L.n=+z[2];i+=z[0].length;L.gap=z[1]}
           continue}
-        it.push({t:FINE.has(w)?"fine":"word",x:w})}
+        const at=it.findLast(x=>x.t==="tank"),ft=at&&inFt(at.p+" 1"),u=/^(FT|FEET|KAKI|TANGGA)$/.test(w)?ft:/^(CMS?|SM)$/.test(w)?!ft:FINE.has(w);it.push({t:u?"fine":"word",x:w})}
       else if(at(/[\u2705\u2714]|[\u{1f44d}\u{1f64f}\u{1f44c}][\u{1f3fb}-\u{1f3ff}]?/yu))it.push({t:"fine",x:m[0]});
       else{m=[String.fromCodePoint(s.codePointAt(i))];it.push({t:"word",x:m[0]})}
       i+=m[0].length}
@@ -609,10 +751,10 @@ function readMsg(text){
     if(wait)doubt(wait,s);last=prev}
   if(open)doubt(open,code(open));
   // levels in millimetres or metres: one that happens to fit the table must not slip through
-  const all=Object.entries(got).flatMap(([k,v])=>[...v].map(x=>[k,Number(x.replace(",","."))])),far=all.filter(([k,v])=>v>TOP(k)).length,frac=all.filter(([,v])=>v<4&&v%1).length;
-  if(far>1||frac>1||/\d *MM\b/.test(lines.join("\n")))for(const k in got)doubt(k,[...got[k]].join(" and ")+" (is this in cm?)");
+  const noDot=x=>/^[1-7]5$/.test(x)?x[0]+".5":x,all=Object.entries(got).flatMap(([k,v])=>[...v].map(x=>[k,Number(inFt(k)?noDot(x):x.replace(",","."))||Number(x.replace(",","."))])),far=all.filter(([k,v])=>v>TOP(k)).length,frac=all.filter(([k,v])=>!inFt(k)&&v<4&&v%1).length;
+  if(far>1||frac>1||/\d *MM\b/.test(lines.join("\n")))for(const k in got)doubt(k,[...got[k]].join(" and ")+(inFt(k)?" (is this in feet?)":" (is this in cm?)"));
   const lv={};
-  for(const k in got){const v=[...got[k]].map(x=>x.replace(",","."));
+  for(const k in got){const v=[...got[k]].map(x=>x.replace(",",".")).map(x=>inFt(k)?noDot(x).replace(/\.0+$/,""):x);if(inFt(k))got[k]=new Set(v);
     if(new Set(v).size>1)why[k]=v.join(" and ");
     else if(/^0\d|\.0+$|O/.test(v[0]))doubt(k,v[0]);
     }
@@ -620,14 +762,14 @@ function readMsg(text){
   for(const k in got)if(why[k]==null)lv[k]=[...got[k]][0].replace(",",".")
   return{lv,why,odd,n:Object.keys(lv).length}}
 function msgOut(){const t=$("mgIn").value,a=readMsg(t),any=a.n||Object.keys(a.why).length;$("mgOk").disabled=!a.n;
-  $("mgOut").innerHTML=!t.trim()?"":!any?"<p>No tank levels found. Each line should look like B1-114.</p>":`<ul>${NAMES.map(k=>{const v=a.lv[k],c=conv(k,v);return `<li class="${c.bad||a.why[k]!=null?"bad":v==null?"none":""}"><span>${code(k)}</span><span>${v!=null?esc(v)+" cm"+(c.v===0?", empty":""):a.why[k]!=null?esc(a.why[k]):"Not in the message"}</span><b>${v!=null?amount(k,c):a.why[k]!=null?"Not clear":"–"}</b></li>`}).join("")}</ul>${Object.keys(a.why).length?"<p>Levels that are not clear stay blank. Correct the message above, or tap the tank afterwards.</p>":""}${a.odd.length?`<p>Not used: ${esc(a.odd.slice(0,4).join(" / ").slice(0,120))}</p>`:""}`}
+  $("mgOut").innerHTML=!t.trim()?"":!any?`<p>No tank levels found. Each line should look like ${SITES[site].feet?"BIT T1 = 4.5":"B1-114"}.</p>`:`<ul>${NAMES.map(k=>{const v=a.lv[k],c=conv(k,v);return `<li class="${c.bad||a.why[k]!=null?"bad":v==null?"none":""}"><span>${SITES[site].feet&&!isB(k)&&k[0]==="L"?"L"+k.slice(-1):code(k)}</span><span>${v!=null?esc(v)+" "+unit(k)+(c.v===0?", empty":""):a.why[k]!=null?esc(a.why[k]):"Not in the message"}</span><b>${v!=null?amount(k,c):a.why[k]!=null?"Not clear":"–"}</b></li>`}).join("")}</ul>${Object.keys(a.why).length?"<p>Levels that are not clear stay blank. Correct the message above, or tap the tank afterwards.</p>":""}${a.odd.length?`<p>Not used: ${esc(a.odd.slice(0,4).join(" / ").slice(0,120))}</p>`:""}`}
 async function openMsg(text){$("mgIn").value=text||"";msgOut();if(!$("msgDlg").open)$("msgDlg").showModal();if(text)return;
   try{const t=await navigator.clipboard.readText();if($("msgDlg").open&&!$("mgIn").value&&readMsg(t).n){$("mgIn").value=t;msgOut();return}}catch(e){}
   if($("msgDlg").open&&!$("mgIn").value)$("mgIn").focus()}
 $("mgIn").addEventListener("input",msgOut);$("mgNo").addEventListener("click",()=>$("msgDlg").close());
 $("msgDlg").addEventListener("submit",e=>{e.preventDefault();const a=readMsg($("mgIn").value);if(!a.n)return;const old=S.stock;
-  fill(NAMES.map(k=>a.lv[k]),null,Object.keys(a.why),today(),null);$("msgDlg").close();for(const t of tiles)t.h=0;kick();scrollTo({top:0,behavior:still?"auto":"smooth"});
-  if(NAMES.some(k=>old.lv[k]))toast("New levels filled in.",()=>{S.stock=old;render()})});
+  fill(NAMES.map(k=>a.lv[k]),null,Object.keys(a.why),today(),NAMES.map(()=>null));url=photo=null;$("see").hidden=$("again").hidden=true;$("msgDlg").close();for(const t of tiles)t.h=0;kick();scrollTo({top:0,behavior:still?"auto":"smooth"});
+  askTypes(()=>{if(NAMES.some(k=>old.lv[k]))toast("New levels filled in.",()=>{S.stock=old;render()})})});
 
 /* ---------- changing plant ---------- */
 const SCAN=document.querySelector(".lead .scan path").getAttribute("d"),CHAT="M4 20.500l1.300-4A8.500 8.500 0 1 1 8.300 19.400zM8.500 10.500h7M8.500 13.500h4.500";
@@ -635,7 +777,7 @@ const kept={}; // levels of each plant during this visit
 addEventListener("plant",e=>{const id=e.detail.id;$("plantName").textContent=e.detail.name;if(!SITES[id]||id===site||!S.stock)return;
   ctl?.abort();ctl=null;kept[site]={stock:S.stock,url,photo};site=id;({specs:SPECS,table:TABLE}=SITES[id]);NAMES=Object.keys(SPECS);
   const k=kept[id];S.stock=k?.stock||blankStock();url=k?.url||null;photo=k?.photo||null;$("see").hidden=!url;$("again").hidden=!photo||!sample;
-  document.querySelectorAll("#app .scan").forEach(b=>{b.lastElementChild.textContent=SITES[id].slip?"Scan stock slip":b.closest(".dock")?"Paste message":"Paste WhatsApp message";const i=b.querySelector("path");if(i)i.setAttribute("d",SITES[id].slip?SCAN:CHAT)});$("onDev").hidden=!SITES[id].slip;$("chkH").textContent=SITES[id].slip?"Check against the slip":"Check the levels";$("chkP").textContent=SITES[id].slip?"The handwriting is on the left, what was read is on the right. Tap a row to correct it.":"Tap a row to correct it.";$("toast").classList.remove("on");buildTiles();render();place()});
+  document.querySelectorAll("#app .scan").forEach(b=>{b.lastElementChild.textContent=SITES[id].slip?"Scan Slip":b.closest(".dock")?"Paste message":"Paste WhatsApp message";const i=b.querySelector("path");if(i)i.setAttribute("d",SITES[id].slip?SCAN:CHAT)});$("onDev").hidden=!SITES[id].slip;$("chkH").textContent=SITES[id].slip?"Check against the slip":"Check the levels";$("chkP").textContent=SITES[id].slip?"The handwriting is on the left, what was read is on the right. Tap a row to correct it.":"Tap a row to correct it.";$("toast").classList.remove("on");buildTiles();render();place()});
 
 /* ---------- live camera inside the page ---------- */
 let cam=null,ask=0;

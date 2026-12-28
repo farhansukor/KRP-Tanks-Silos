@@ -8,9 +8,14 @@ The site opens on a plant picker: swipe between Kajang MP, Rawang and LCCT. Kaja
 
 ## Kajang MP
 
-1. Tap **Scan stock slip** and take or choose a photo of the printed slip. A small digit reader inside the page reads the levels on the device; the photo is not sent anywhere.
+1. Fill in the levels in one of two ways:
+   - Tap **Scan Slip** and take or choose a photo of the printed slip. A small digit reader inside the page reads the levels on the device; the photo is not sent anywhere.
+   - Tap **Paste Levels** and paste the worker's message (`BIT T1 = 4.5`, `LFO T1 = 27`, `Diesel T1 = 120`). Bitumen is in feet, LFO and diesel in cm, and 0 means empty.
 2. Tanks marked **Check** were hard to read. Tap one to see the handwriting and correct the level.
-3. Tap **Copy report** and paste the dated summary into a chat.
+3. Say which bitumen is in each tank: 60/70, PG76, PG76FS, CRMA or a custom name. Tank 1 starts as PG76 and the others as 60/70. The device remembers changes; levels start empty on every visit.
+4. Tap **Copy Report** for the dated summary, or **Copy Image** for the stock slip as a picture, and paste it into a chat. The picture can also be saved or shared.
+
+The stock slip picture adds up bitumen by type and shows how full each tank is. 100% is the whole tank to the top.
 
 A bitumen level written without its point is understood (45 = 4.5 ft). Every amount is copied from the plant's own conversion tables: bitumen at every 1/4 ft up to 8 ft, LFO and diesel at every 1 cm. A level with no line in the table is marked for checking instead of being estimated.
 
