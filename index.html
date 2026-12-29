@@ -235,7 +235,7 @@ body.on-silo .lead,body.on-silo #farm,body.on-silo .desk,body.on-silo .dock{disp
 <div id="siScroll" tabindex="0" role="region" aria-label="Depth to tonnes table"><table id="siTab"><thead><tr></tr></thead><tbody></tbody></table><p id="siNone"></p></div><p id="siMsg" role="status"></p></div>
 </div>
 <div class="lead"><div><h2 id="when"></h2><p id="msg" role="status"></p></div>
-<div class="go"><button type="button" class="scan"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 9h10M7 12h10M7 15h6"/></svg><span>Scan Slip</span></button><button type="button" class="pst" id="pst">Paste Levels</button><button type="button" class="pst" id="cp3">Copy Report</button><button type="button" class="pst" id="cpI">Copy Image</button></div></div>
+<div class="go"><button type="button" class="scan"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 9h10M7 12h10M7 15h6"/></svg><span>Scan Slip</span></button><button type="button" class="pst" id="pst">Paste Levels</button><button type="button" class="pst" id="cp3">Copy Report</button><button type="button" class="pst" id="shI">Share Slip</button></div></div>
 <div id="farm"><canvas id="gl" aria-hidden="true"></canvas>
 <div class="grp"><h3>Bitumen <b id="tB"></b></h3><div class="tanks" id="gB"></div></div>
 <div class="fuel"><div class="grp"><h3>LFO <b id="tL"></b></h3><div class="tanks" id="gL"></div></div><div class="grp"><h3>Diesel <b id="tD"></b></h3><div class="tanks" id="gD"></div></div></div>
@@ -250,18 +250,18 @@ body.on-silo .lead,body.on-silo #farm,body.on-silo .desk,body.on-silo .dock{disp
 <div class="paper"><h2>Stock report</h2>
 <div class="meta"><label>Date<input type="date" id="sDate"></label><label>Plant<input type="text" id="sTag" autocomplete="off"></label></div>
 <pre id="sum"></pre>
-<div class="more"><button type="button" class="btn main" id="cpS">Copy report</button><button type="button" class="btn" id="share" hidden>Share report</button></div><div id="slipBox"><div class="more" id="slipBtns"><button type="button" class="btn" id="slipCp">Copy Image</button><button type="button" class="btn" id="slipSh">Share slip image</button></div><img id="slipImg" alt="" hidden><p id="slipTip" hidden>You can also press and hold the picture to copy or share it.</p></div></div>
+<div class="more"><button type="button" class="btn main" id="cpS">Copy report</button><button type="button" class="btn" id="share" hidden>Share report</button></div><div id="slipBox"><div class="more" id="slipBtns"><button type="button" class="btn" id="slipSh">Share Slip</button></div><img id="slipImg" alt="" hidden><p id="slipTip" hidden>You can also press and hold the picture to copy or share it.</p></div></div>
 </div>
 <p class="foot"><span id="how"></span> Amounts are taken from the plant's conversion tables.<span id="onDev"> The slip is read on this device.</span></p>
 </div></section>
 
-<div class="dock"><button type="button" class="scan"><span>Scan Slip</span></button><button type="button" id="pst2">Paste Levels</button><button type="button" id="cp2">Copy Report</button><button type="button" id="cpI2">Copy Image</button></div>
+<div class="dock"><button type="button" class="scan"><span>Scan Slip</span></button><button type="button" id="pst2">Paste Levels</button><button type="button" id="cp2">Copy Report</button><button type="button" id="shI2">Share Slip</button></div>
 </main>
 
 <dialog id="sheet" aria-labelledby="shName"><form method="dialog"><h2 id="shName"></h2><div id="shPic"><i></i></div>
 <label for="shLv" id="shLab"></label><div class="step"><button type="button" id="dn" aria-label="Lower">−</button><input type="number" id="shLv" min="0" step="any" inputmode="decimal"><button type="button" id="up" aria-label="Higher">+</button></div>
 <div id="shOut" aria-live="polite"></div><div class="two"><button type="button" class="btn" id="shNo">Cancel</button><button type="submit" class="btn main" id="shOk">Confirm</button></div></form></dialog>
-<dialog id="imDlg" aria-labelledby="imT"><h2 id="imT" tabindex="-1" autofocus>Copying is blocked here</h2><p id="imTx"></p><img id="imPic" alt="Stock slip picture"><p id="imWhy"></p><div class="two"><button type="button" class="btn" id="imNo">Close</button><button type="button" class="btn main" id="imSv">Save slip image</button></div></dialog>
+<dialog id="imDlg" aria-labelledby="imT"><h2 id="imT" tabindex="-1" autofocus>The share menu did not open</h2><p id="imTx"></p><img id="imPic" alt="Stock slip picture"><p id="imWhy"></p><div class="two"><button type="button" class="btn" id="imNo">Close</button><button type="button" class="btn main" id="imSv">Share Slip</button></div></dialog>
 <dialog id="bqDlg" aria-labelledby="bqT"><h2 id="bqT" tabindex="-1" autofocus>Which bitumen is in each tank?</h2><p>Change any that are different today.</p><div id="bqRows"></div><button type="button" class="btn main" id="bqOk">Done</button></dialog>
 <dialog id="pick" aria-labelledby="pkT"><h2 id="pkT" tabindex="-1" autofocus>Scan stock slip</h2>
 <button type="button" class="opt" id="live"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.700-2.500h6.600L17 8h3a1.500 1.500 0 0 1 1.500 1.500v8.500a1.500 1.500 0 0 1-1.500 1.500H4a1.500 1.500 0 0 1-1.500-1.500V9.500A1.500 1.500 0 0 1 4 8z"/><circle cx="12" cy="13.500" r="3.600"/></svg><span>Take photo<small>Open the camera</small></span></button>
@@ -539,7 +539,7 @@ function byType(){ // tonnes added up per type; a tank with stock but no type is
 const pctOf=(k,c=conv(k))=>c.bad||c.blank?"":(c.o?Math.max(1,Math.round(c.o/fullOf(k)*100)):0)+"%";
 const LISTS=["btRows","bqRows"]; // the same rows on the page and in the question after a scan
 function slipUi(){
-  const on=!!SITES[site].slip;$("bt").hidden=$("slipBox").hidden=$("pst").hidden=$("pst2").hidden=$("cp3").hidden=$("cpI").hidden=$("cpI2").hidden=!on;for(const q of [".dock",".go"])document.querySelector(q).classList.toggle("four",on);document.body.classList.toggle("dock4",on);if(!on)return;
+  const on=!!SITES[site].slip;$("bt").hidden=$("slipBox").hidden=$("pst").hidden=$("pst2").hidden=$("cp3").hidden=$("shI").hidden=$("shI2").hidden=!on;for(const q of [".dock",".go"])document.querySelector(q).classList.toggle("four",on);document.body.classList.toggle("dock4",on);if(!on)return;
   for(const t of tiles){const n=isB(t.k)?typeOf(t.k):"",p=pctOf(t.k);for(const x of [n,p&&p+" full"])if(x){const i=document.createElement("i");i.textContent=x;t.el.lastElementChild.append(i)} // under each turning tank (Farhan, 2026-12-28)
     t.el.setAttribute("aria-label",[t.k,n,amount(t.k,conv(t.k)),p&&p+" full"].filter(Boolean).join(", ")+". Correct the level")}
   const ink=NAMES.some(pic);$("chkH").textContent=ink?"Check against the slip":"Check the levels";$("chkP").textContent=ink?"The handwriting is on the left, what was read is on the right. Tap a row to correct it.":"Tap a row to correct it.";
@@ -624,27 +624,22 @@ function slipSoon(){clearTimeout(slipT);slipP=slipBlob=null;slipN++;if(!slipAny(
 const slipNow=()=>{clearTimeout(slipT);return slipP||(slipP=slipMake())};
 const slipName=()=>`${(S.stock.tag.trim()||"stock").replace(/[^\w-]+/g,"-")}-stock-slip-${S.stock.date||today()}.png`;
 const slipSaid=t=>{const n=flagged().length,m=byType().some(g=>!g.n);toast(n?`${t} ${n} ${n>1?"levels":"level"} still marked Check.`:m?`${t} Some tanks have no bitumen type.`:t)};
-const slipPut=async()=>{ // a finished picture first: some browsers refuse one that is still being made
-  const item=x=>navigator.clipboard.write([new ClipboardItem({"image/png":x})]);if(slipBlob)return item(slipBlob);
-  try{await item(slipNow())}catch(e){const b=await slipNow();await item(b)}};
-async function slipCopy(){
+let saver=null;const canSend=!window.claude&&(()=>{try{return !!navigator.canShare?.({files:[new File([new Uint8Array(1)],"a.png",{type:"image/png"})]})}catch(e){return false}})();
+for(const id of ["slipSh","shI","shI2"])$(id).textContent=canSend?"Share Slip":"Save Slip";
+window.claude?.use?.("downloads").then(d=>{saver=d},()=>{});
+async function slipShare(){ // the phone's own share menu (WhatsApp and others); a computer or the Claude app saves the picture instead
   if(!slipAny()){toast("Fill in the tank levels first.");return}
-  try{await slipPut();slipSaid("Slip image copied. Paste it into your chat.")}
-  catch(e){ // blocked: show the picture with the ways that do work here
-    await slipNow().catch(()=>{});$("imPic").src=slipUrl;const app=!!window.claude,save=!$("slipSh").hidden;$("imSv").hidden=!save;$("imSv").textContent=$("slipSh").textContent;
-    $("imTx").textContent=(app?"This app does not let the page copy a picture. ":"This browser blocked copying the picture. ")+(save?canSend&&!app?"Share it straight to your group instead.":"Save it instead, then attach it in your group chat.":"Press and hold the picture, or take a screenshot.")+(app?" Copying needs the GitHub page, opened in Chrome.":"");
-    $("imWhy").textContent=e?.name?"Reason given: "+e.name:"";$("imDlg").showModal()}}
-for(const id of ["slipCp","cpI","cpI2"])$(id).addEventListener("click",slipCopy);$("imNo").addEventListener("click",()=>$("imDlg").close());$("imSv").addEventListener("click",()=>{$("imDlg").close();$("slipSh").click()});$("cp3").addEventListener("click",copy);
-let saver=null;const canSend=(()=>{try{return !!navigator.canShare?.({files:[new File([new Uint8Array(1)],"a.png",{type:"image/png"})]})}catch(e){return false}})();
-$("slipSh").textContent=canSend&&!window.claude?"Share slip image":"Save slip image";$("slipSh").hidden=!!window.claude;
-window.claude?.use?.("downloads").then(d=>{saver=d;$("slipSh").hidden=!d},()=>{});
-$("slipSh").addEventListener("click",async()=>{
-  if(!slipAny()){toast("Fill in the tank levels first.");return}
-  try{const b=await slipNow(),n=slipName();if(!b)return;
-    if(saver){await saver.save({filename:n,data:b});slipSaid("Slip image saved.")}
-    else if(canSend)await navigator.share({files:[new File([b],n,{type:"image/png"})]});
+  try{const b=slipBlob||await slipNow(),n=slipName();if(!b)return;
+    if(canSend)await navigator.share({files:[new File([b],n,{type:"image/png"})]});
+    else if(saver){await saver.save({filename:n,data:b});slipSaid("Slip image saved.")}
+    else if(window.claude)throw new Error("no saving here");
     else{const a=document.createElement("a");a.href=slipUrl;a.download=n;a.click();slipSaid("Slip image saved.")}}
-  catch(e){if(e?.name!=="AbortError")toast("That did not work here. Press and hold the picture below instead.")}});
+  catch(e){if(e?.name==="AbortError")return;if(e?.name==="InvalidStateError"){toast("The share menu is already open.");return}
+    if(!slipUrl)return;$("imPic").src=slipUrl;$("imSv").textContent=canSend?"Share Slip":"Save Slip"; // show the picture: press and hold works, and so does a second try
+    $("imT").textContent=canSend?"The share menu did not open":"Saving did not work here";
+    $("imTx").textContent="Try once more, or press and hold the picture to copy or share it."+(window.claude?" Sharing to WhatsApp needs the GitHub page.":"");
+    $("imWhy").textContent=e?.name?"Reason given: "+e.name:"";if(!$("imDlg").open)$("imDlg").showModal()}}
+for(const id of ["slipSh","shI","shI2"])$(id).addEventListener("click",slipShare);$("imNo").addEventListener("click",()=>$("imDlg").close());$("imSv").addEventListener("click",()=>{$("imDlg").close();slipShare()});$("cp3").addEventListener("click",copy);
 $("clr").addEventListener("click",()=>{const old=S.stock,ou=url;S.stock={...blankStock(),tag:old.tag};url=null;photo=null;$("see").hidden=$("again").hidden=true;render();toast("All levels cleared.",()=>{S.stock=old;url=ou;$("see").hidden=!url;render()})});
 
 /* ---------- reading the slip ---------- */
